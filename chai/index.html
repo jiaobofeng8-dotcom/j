@@ -1244,7 +1244,8 @@ function progressHTML(){
 
 /* ============================================================
    整图动态：每格一段 AI 整图视频（画面本身在动，无叠加素材层）
-   前段=柴师傅表情手势（指点/抱臂/挑眉…）题目时循环；
+   前段=柴师傅表情手势（指点/抱臂/挑眉…）出题时只播一遍，
+   播完停在最后一帧等选择，不循环；
    选对虚表消除后，同一整图接播后段做菜演示，再进下一题。
    ============================================================ */
 var CLIPS=[
@@ -1290,8 +1291,23 @@ function setVideoMode(mode,clip,onEnd){
     if(v.readyState>=1) doSeek();
     else v.addEventListener("loadedmetadata",doSeek,{once:true});
   }else{
-    if(mode==="idle"&&v.currentTime>=clip.idleEnd){ try{v.currentTime=0.05;}catch(e){} }
     playVideo();
+    if(mode==="idle"){
+      /* 只播一遍：逐帧盯到前段结束就停住，不重播 */
+      (function watchIdle(){
+        if(videoMode!=="idle"||document.getElementById("sceneVideo")!==v) return;
+        if(v.currentTime>=clip.idleEnd){ stopIdle(v); return; }
+        requestAnimationFrame(watchIdle);
+      })();
+    }
+  }
+}
+function stopIdle(v){
+  if(videoMode!=="idle") return;
+  videoMode="idle-done";
+  v.pause();
+  if(videoClip&&Math.abs(v.currentTime-videoClip.idleEnd)>0.04){
+    try{v.currentTime=videoClip.idleEnd;}catch(e){}
   }
 }
 function bindSceneVideo(){
@@ -1299,14 +1315,14 @@ function bindSceneVideo(){
   if(!v) return;
   v.addEventListener("timeupdate",function(){
     if(videoMode==="idle"&&videoClip&&v.currentTime>=videoClip.idleEnd){
-      try{v.currentTime=0.05;}catch(e){}
+      stopIdle(v);
     }
     if(videoMode==="action"&&v.duration&&v.currentTime>=v.duration-0.08){
       var cb=videoOnEnd; videoOnEnd=null; videoMode="done"; if(cb)cb();
     }
   });
   v.addEventListener("ended",function(){
-    if(videoMode==="idle"){ try{v.currentTime=0.05;}catch(e){} playVideo(); }
+    if(videoMode==="idle"){ stopIdle(v); }
     else if(videoMode==="action"){ var cb=videoOnEnd; videoOnEnd=null; videoMode="done"; if(cb)cb(); }
   });
 }
