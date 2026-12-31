@@ -11,20 +11,19 @@
 <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#241a12; --paper:#fff6e6; --card:#fffdf7; --red:#e63b2e; --red-d:#b92418;
-    --yolk:#ffb703; --yolk-l:#ffd166; --teal:#12808a; --teal-d:#0b5a63;
-    --purple:#7c4dbd; --purple-d:#4a2a73; --muted:#77644f; --line:#e8d7ba;
-    --good:#2e9e4f; --outer:#2a1b45; --outer-dot:rgba(255,255,255,.13);
+    --ink:#2b2118; --paper:#f6efdd; --card:#fffdf6; --red:#e63b2e; --red-d:#b92418;
+    --yolk:#ffb703; --yolk-l:#ffd166; --teal:#2f7d6b; --teal-d:#245c4f;
+    --purple:#8660b3; --purple-d:#4a2a73; --muted:#7a6a55; --line:#e3d3b4;
+    --good:#2e9e4f; --outer:#263b33; --outer-dot:transparent;
   }
   @media (prefers-color-scheme: dark){
-    :root{ --outer:#180e2e; --outer-dot:rgba(255,255,255,.09); }
+    :root{ --outer:#1b2b25; --outer-dot:transparent; }
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   body{
     margin:0; font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
     color:var(--ink); background-color:var(--outer);
-    background-image:radial-gradient(var(--outer-dot) 2.2px, transparent 2.3px);
-    background-size:22px 22px; touch-action:manipulation;
+     touch-action:manipulation;
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
   button{font:inherit; cursor:pointer; min-height:48px}
@@ -32,26 +31,23 @@
   .side-note{display:none}
   @media (min-width:920px){
     .side-note{display:block; position:fixed; top:50%; transform:translateY(-50%);
-      writing-mode:vertical-rl; letter-spacing:.5em; color:rgba(255,246,230,.55);
+      writing-mode:vertical-rl; letter-spacing:.5em; color:rgba(216,230,216,.55);
       font-family:"ZCOOL KuaiLe",sans-serif; font-size:22px; pointer-events:none; user-select:none}
     .side-note.left{left:calc(50% - 350px)} .side-note.right{right:calc(50% - 350px)}
   }
   .wrap{max-width:520px; margin:0 auto; min-height:100dvh; background:var(--paper);
     border-inline:4px solid var(--ink); box-shadow:0 0 60px rgba(0,0,0,.45);
     display:flex; flex-direction:column}
-  header{background:linear-gradient(120deg,#5b3494,#4a2a73 60%,#3c2160); color:#fff;
+  header{background:linear-gradient(120deg,#3a6355,#2c4f43 60%,#244237); color:#fff;
     padding:10px 16px 9px; position:relative; overflow:hidden; border-bottom:4px solid var(--ink)}
-  header::after{content:""; position:absolute; inset:0; pointer-events:none;
-    background-image:radial-gradient(rgba(255,255,255,.18) 2px, transparent 2.4px);
-    background-size:16px 16px; mask-image:linear-gradient(105deg, transparent 50%, #000 100%);
-    -webkit-mask-image:linear-gradient(105deg, transparent 50%, #000 100%)}
+  header::after{content:none}
   .head-row{display:flex; align-items:center; gap:10px; position:relative; z-index:1}
   .ep-badge{flex:none; background:var(--yolk); color:var(--ink); border:3px solid var(--ink);
     font-family:"ZCOOL KuaiLe",sans-serif; font-size:15px; padding:3px 9px 1px;
     transform:rotate(-4deg); box-shadow:3px 3px 0 var(--ink)}
   h1{white-space:nowrap; margin:0; font-family:"ZCOOL KuaiLe",sans-serif; font-weight:400;
     font-size:28px; line-height:1.15; letter-spacing:.02em; text-shadow:2.5px 2.5px 0 rgba(0,0,0,.35)}
-  .subtitle{white-space:nowrap; margin:1px 0 0; font-size:13px; font-weight:700; color:#e4d7ff}
+  .subtitle{white-space:nowrap; margin:1px 0 0; font-size:13px; font-weight:700; color:#d8e6d8}
   .head-btns{margin-left:auto; display:flex; gap:8px; flex:none}
   .icon-btn{width:42px; height:42px; min-height:42px; border-radius:50%; border:3px solid var(--ink);
     background:#fff; color:var(--ink); font-size:19px; line-height:1; display:grid; place-items:center;
@@ -76,17 +72,17 @@
   .steps li b{color:var(--red-d)}
   .steps.closed ol{display:none}
   /* ---------- 厨房舞台 ---------- */
-  .panel{position:relative; border:4px solid var(--ink); background:#bfe8ec; overflow:hidden;
+  .panel{position:relative; border:4px solid var(--ink); background:#f4ecd9; overflow:hidden;
     aspect-ratio:480/520; box-shadow:5px 5px 0 var(--ink);
     user-select:none; -webkit-user-select:none}
   .panel.shake{animation:shake .45s ease}
   @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px) rotate(-.6deg)}45%{transform:translateX(6px) rotate(.6deg)}70%{transform:translateX(-4px)}}
   #sceneWrap{position:absolute; inset:0}
   #sceneWrap svg{display:block; width:100%; height:100%}
-  .caption{position:absolute; bottom:10px; left:10px; z-index:12; background:var(--yolk); border:3px solid var(--ink);
+  .caption{position:absolute; top:10px; left:10px; z-index:12; background:var(--yolk); border:3px solid var(--ink);
     font-weight:900; font-size:13px; padding:3px 10px; transform:rotate(-2deg);
     box-shadow:2.5px 2.5px 0 var(--ink); pointer-events:none; white-space:nowrap}
-  .bubble{position:absolute; top:56px; right:12px; z-index:12; max-width:46%; background:#fff;
+  .bubble{position:absolute; top:12px; right:12px; z-index:12; max-width:46%; background:#fff;
     border:3px solid var(--ink); border-radius:18px; padding:7px 12px; font-size:16px; font-weight:900;
     line-height:1.35; pointer-events:none}
   .bubble::after{content:""; position:absolute; left:16px; bottom:-11px; width:15px; height:15px; background:#fff;
@@ -238,19 +234,19 @@
     box-shadow:4px 4px 0 var(--ink); font-size:17px; font-weight:900; line-height:1.4; min-height:64px}
   .opt:active{transform:translate(3px,3px); box-shadow:1px 1px 0 var(--ink)}
   .opt-icon{flex:none; width:52px; height:52px; display:grid; place-items:center;
-    background:linear-gradient(150deg,#fff8e0,#ffe3a8); border:2.5px solid var(--ink); border-radius:12px; overflow:hidden}
+    background:#e2eee2; border:2.5px solid var(--ink); border-radius:12px; overflow:hidden; box-shadow:0 0 0 2.5px #fffdf6, 0 0 12px rgba(111,174,151,.55)}
   .opt-icon svg{width:46px; height:46px; display:block}
   .opt-text{flex:1}
   .opt-letter{flex:none; width:30px; height:30px; border-radius:50%; border:2.5px solid var(--ink);
     background:#fff; display:grid; place-items:center; font-size:15px}
-  .opt.correct{background:#dff5e2; border-color:var(--good); box-shadow:4px 4px 0 var(--good)}
+  .opt.correct{background:#dff0dd; border-color:var(--good); box-shadow:4px 4px 0 var(--good)}
   .opt.correct .opt-letter{background:var(--good); color:#fff}
   .opt.wrong{background:#fde3df; border-color:var(--red); box-shadow:4px 4px 0 var(--red);
     animation:shake .45s ease}
   .opt.wrong .opt-letter{background:var(--red); color:#fff}
   .opt:disabled{opacity:.75; cursor:default}
   .opt.correct:disabled{opacity:1}
-  .tipbar{margin-top:12px; border:3px dashed var(--teal-d); background:#e8f7f5; padding:10px 14px;
+  .tipbar{margin-top:12px; border:3px dashed var(--teal-d); background:#e2eee2; padding:10px 14px;
     font-size:15.5px; font-weight:700; line-height:1.5; opacity:0; transform:translateY(6px);
     transition:.25s; min-height:52px; visibility:hidden}
   .tipbar b{display:inline-block; background:var(--teal); color:#fff; border:2px solid var(--ink);
@@ -356,23 +352,23 @@ document.getElementById("restartBtn").addEventListener("click",function(){resetG
    ============================================================ */
 function defsSVG(){
   return '<defs>'
-  +'<radialGradient id="gTomato" cx="35%" cy="28%" r="80%"><stop offset="0%" stop-color="#ff9a7a"/><stop offset="38%" stop-color="#f44a30"/><stop offset="78%" stop-color="#d92c1e"/><stop offset="100%" stop-color="#a81d12"/></radialGradient>'
-  +'<radialGradient id="gYolk" cx="38%" cy="32%" r="75%"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="45%" stop-color="#ffb703"/><stop offset="100%" stop-color="#e08a00"/></radialGradient>'
-  +'<linearGradient id="gEggLiquid" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffd166"/><stop offset="55%" stop-color="#ffb703"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>'
-  +'<radialGradient id="gSkin" cx="42%" cy="30%" r="85%"><stop offset="0%" stop-color="#b388e0"/><stop offset="55%" stop-color="#8b5fbf"/><stop offset="100%" stop-color="#6d439e"/></radialGradient>'
-  +'<linearGradient id="gJacket" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffc233"/><stop offset="55%" stop-color="#f2a007"/><stop offset="100%" stop-color="#cf7d04"/></linearGradient>'
-  +'<linearGradient id="gApron" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1b9aa6"/><stop offset="100%" stop-color="#0b5a63"/></linearGradient>'
-  +'<linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f4f8fb"/><stop offset="45%" stop-color="#c9d4de"/><stop offset="75%" stop-color="#93a5b5"/><stop offset="100%" stop-color="#d7e1e9"/></linearGradient>'
-  +'<radialGradient id="gPan" cx="50%" cy="42%" r="72%"><stop offset="0%" stop-color="#6e645c"/><stop offset="62%" stop-color="#453d37"/><stop offset="100%" stop-color="#241f1c"/></radialGradient>'
-  +'<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d99a63"/><stop offset="100%" stop-color="#b06f3c"/></linearGradient>'
-  +'<linearGradient id="gBoard" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f0c491"/><stop offset="100%" stop-color="#d69d5f"/></linearGradient>'
-  +'<linearGradient id="gCeramic" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#f3e9d8"/><stop offset="100%" stop-color="#ddcbb0"/></linearGradient>'
-  +'<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/><stop offset="30%" stop-color="#eaf6f8" stop-opacity=".35"/><stop offset="70%" stop-color="#cfe8ec" stop-opacity=".25"/><stop offset="100%" stop-color="#ffffff" stop-opacity=".6"/></linearGradient>'
-  +'<linearGradient id="gOil" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe08a"/><stop offset="100%" stop-color="#eda90c"/></linearGradient>'
-  +'<radialGradient id="gHand" cx="40%" cy="30%" r="85%"><stop offset="0%" stop-color="#f8c79b"/><stop offset="60%" stop-color="#f0ab77"/><stop offset="100%" stop-color="#dd8f57"/></radialGradient>'
-  +'<radialGradient id="gSauce" cx="45%" cy="35%" r="80%"><stop offset="0%" stop-color="#f2603c"/><stop offset="60%" stop-color="#dd3520"/><stop offset="100%" stop-color="#b92418"/></radialGradient>'
-  +'<radialGradient id="gVignette" cx="50%" cy="42%" r="78%"><stop offset="62%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#241a12" stop-opacity=".16"/></radialGradient>'
-  +'<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d8f2f0"/><stop offset="55%" stop-color="#a8dde2"/><stop offset="100%" stop-color="#7fc6cf"/></linearGradient>'
+  +'<radialGradient id="gTomato" cx="38%" cy="30%" r="78%"><stop offset="0%" stop-color="#ff7a52"/><stop offset="55%" stop-color="#f0442a"/><stop offset="100%" stop-color="#d92c1e"/></radialGradient>'
+  +'<radialGradient id="gYolk" cx="40%" cy="34%" r="72%"><stop offset="0%" stop-color="#ffc233"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient>'
+  +'<linearGradient id="gEggLiquid" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffcf4d"/><stop offset="100%" stop-color="#ffb703"/></linearGradient>'
+  +'<radialGradient id="gSkin" cx="42%" cy="30%" r="85%"><stop offset="0%" stop-color="#9a72c4"/><stop offset="100%" stop-color="#7d57ad"/></radialGradient>'
+  +'<linearGradient id="gJacket" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e6c98a"/><stop offset="100%" stop-color="#d9b978"/></linearGradient>'
+  +'<linearGradient id="gApron" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8fc1ae"/><stop offset="100%" stop-color="#6fae97"/></linearGradient>'
+  +'<linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eef2f4"/><stop offset="100%" stop-color="#b9c6ce"/></linearGradient>'
+  +'<radialGradient id="gPan" cx="50%" cy="40%" r="72%"><stop offset="0%" stop-color="#5d554e"/><stop offset="100%" stop-color="#3a3531"/></radialGradient>'
+  +'<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#dec39e"/><stop offset="100%" stop-color="#c9a678"/></linearGradient>'
+  +'<linearGradient id="gBoard" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ecd3a8"/><stop offset="100%" stop-color="#dfc08f"/></linearGradient>'
+  +'<linearGradient id="gCeramic" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffdf6"/><stop offset="100%" stop-color="#efe2cb"/></linearGradient>'
+  +'<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffffff" stop-opacity=".8"/><stop offset="50%" stop-color="#eaf2ea" stop-opacity=".3"/><stop offset="100%" stop-color="#ffffff" stop-opacity=".55"/></linearGradient>'
+  +'<linearGradient id="gOil" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffd166"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>'
+  +'<radialGradient id="gHand" cx="40%" cy="30%" r="85%"><stop offset="0%" stop-color="#f8c79b"/><stop offset="100%" stop-color="#e8a06c"/></radialGradient>'
+  +'<radialGradient id="gSauce" cx="45%" cy="35%" r="80%"><stop offset="0%" stop-color="#f2603c"/><stop offset="100%" stop-color="#c92415"/></radialGradient>'
+  +'<radialGradient id="gVignette" cx="50%" cy="42%" r="80%"><stop offset="70%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#2b2118" stop-opacity=".07"/></radialGradient>'
+  +'<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f6efdd"/><stop offset="100%" stop-color="#dde8d8"/></linearGradient>'
   +'<filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>'
   +'</defs>';
 }
@@ -380,11 +376,28 @@ function blob(cx,cy,rx,ry,fill,extra){
   return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" '+(extra||"")+'/>';
 }
 function steam(x,y,n,strong){
-  var s="";
+  var s="", w=strong?6.5:5.5;
   for(var i=0;i<n;i++){
-    s+='<path class="steam-path'+(i?" d"+(i+1):"")+'" d="M'+(x+i*36-((n-1)*18))+' '+y
-      +' q-8 -17 0 -32 q8 -15 0 -30" fill="none" stroke="#ffffff" stroke-width="'+(strong?7:5.5)
-      +'" stroke-linecap="round" opacity=".9"/>';
+    var cx=x+(i-(n-1)/2)*46;
+    var d="M"+cx+" "+y+" q-17 -13 -8 -27 q9 -13 20 -5 q10 7 2 16 q-7 8 -15 2"
+         +" M"+(cx-3)+" "+(y-38)+" q-15 -12 -7 -24 q8 -12 18 -5 q9 6 2 14 q-6 7 -13 2";
+    s+='<path class="steam-path'+(i?" d"+(i+1):"")+'" d="'+d+'" fill="none" stroke="#7fae9d" stroke-width="'+(w+3.5)+'" stroke-linecap="round" opacity=".4"/>'
+      +'<path class="steam-path'+(i?" d"+(i+1):"")+'" d="'+d+'" fill="none" stroke="#ffffff" stroke-width="'+w+'" stroke-linecap="round" opacity=".95"/>';
+  }
+  return s;
+}
+function sparkle(x,y,r){
+  return '<path d="M'+x+' '+(y-r)+' L'+(x+r*.28)+' '+(y-r*.28)+' L'+(x+r)+' '+y+' L'+(x+r*.28)+' '+(y+r*.28)
+    +' L'+x+' '+(y+r)+' L'+(x-r*.28)+' '+(y+r*.28)+' L'+(x-r)+' '+y+' L'+(x-r*.28)+' '+(y-r*.28)
+    +'Z" fill="#ffb703" stroke="#2b2118" stroke-width="2.4" stroke-linejoin="round"/>';
+}
+function concentration(cx,cy){
+  var s="";
+  for(var i=0;i<28;i++){
+    var a=i*Math.PI/14, r1=168, r2=470;
+    s+='<line x1="'+(cx+Math.cos(a)*r1).toFixed(1)+'" y1="'+(cy+Math.sin(a)*r1*.72).toFixed(1)
+      +'" x2="'+(cx+Math.cos(a)*r2).toFixed(1)+'" y2="'+(cy+Math.sin(a)*r2*.72).toFixed(1)
+      +'" stroke="#c99a5b" stroke-width="'+(i%2?2.4:3.6)+'" opacity=".38" stroke-linecap="round"/>';
   }
   return s;
 }
@@ -449,8 +462,8 @@ function chef(mood){
     +'<path d="M44 262 Q52 320 50 392" stroke="#ffd166" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/>'
     +'<path d="M65 400 L71 300 Q73 281 100 281 Q127 281 129 300 L135 400Z" fill="url(#gApron)" stroke="#241a12" stroke-width="4" stroke-linejoin="round"/>'
     +'<path d="M79 292 L85 256 L98 260 L93 290Z M121 292 L115 256 L102 260 L107 290Z" fill="url(#gApron)" stroke="#241a12" stroke-width="3.5" stroke-linejoin="round"/>'
-    +'<rect x="81" y="340" width="38" height="30" rx="5" fill="#0b5a63" stroke="#241a12" stroke-width="3.5"/>'
-    +'<path d="M81 352 h38" stroke="#37c8d4" stroke-width="3" stroke-dasharray="5 4"/>'
+    +'<rect x="81" y="340" width="38" height="30" rx="5" fill="#4e8a76" stroke="#241a12" stroke-width="3.5"/>'
+    +'<path d="M81 352 h38" stroke="#f6efdd" stroke-width="3" stroke-dasharray="5 4"/>'
     +'<circle cx="100" cy="316" r="14" fill="#fff" stroke="#241a12" stroke-width="3"/>'
     +'<text x="100" y="324" text-anchor="middle" font-size="16" font-weight="900" fill="#4a2a73">柴</text>'
     /* 小红领巾 */
@@ -495,7 +508,7 @@ function chef(mood){
     +'<path d="M168 62 Q184 108 174 162" stroke="#e9d5ff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/>'
     +'<path d="M40 66 Q28 112 38 160" stroke="#d9b8f2" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>'
     +'<path d="M52 286 Q46 336 52 388 M148 286 Q154 336 148 388" stroke="#b06a03" stroke-width="4.5" fill="none" stroke-linecap="round" opacity=".65"/>'
-    +'<path d="M76 306 L80 394 M124 306 L120 394" stroke="#37c8d4" stroke-width="3" stroke-dasharray="6 5" fill="none" opacity=".8"/>'
+    +'<path d="M76 306 L80 394 M124 306 L120 394" stroke="#f6efdd" stroke-width="3" stroke-dasharray="6 5" fill="none" opacity=".8"/>'
     +'<ellipse cx="100" cy="228" rx="34" ry="9" fill="#4a2a73" opacity=".28"/>'
     +'</g></g>';
 }
@@ -678,6 +691,21 @@ function dishMound(cx,cy,r,hasEgg,hasTomato,burnt,mixed){
     s+='<ellipse cx="'+(cx-r*.34)+'" cy="'+(cy-6)+'" rx="'+(r*.3)+'" ry="'+(r*.1)+'" fill="#ffb59d" opacity=".55" transform="rotate(-12 '+(cx-r*.34)+' '+(cy-6)+')"/>'
       +'<ellipse cx="'+(cx+r*.42)+'" cy="'+(cy+7)+'" rx="'+(r*.24)+'" ry="'+(r*.08)+'" fill="#ff9a7a" opacity=".5" transform="rotate(-8 '+(cx+r*.42)+' '+(cy+7)+')"/>';
   }
+  if(!burnt&&hasEgg&&hasTomato){
+    /* 蛋花褶皱 + 番茄块，避免读成整块荷包蛋 */
+    s+='<path d="M'+(cx-r*.58)+' '+(cy-r*.05)+' q'+(r*.2)+' -'+(r*.17)+' '+(r*.42)+' -'+(r*.05)
+      +' M'+(cx-r*.1)+' '+(cy+r*.14)+' q'+(r*.22)+' -'+(r*.15)+' '+(r*.44)+' -'+(r*.03)
+      +' M'+(cx-r*.34)+' '+(cy-r*.24)+' q'+(r*.18)+' -'+(r*.13)+' '+(r*.36)+' -'+(r*.04)
+      +'" stroke="#e08a00" stroke-width="'+(r*.045)+'" fill="none" stroke-linecap="round" opacity=".75"/>'
+      +'<path d="M'+(cx-r*.44)+' '+(cy+r*.12)+' q'+(r*.13)+' -'+(r*.2)+' '+(r*.27)+' 0Z" fill="#e63b2e" stroke="#a81d12" stroke-width="2.4" stroke-linejoin="round"/>'
+      +'<path d="M'+(cx+r*.34)+' '+(cy-r*.18)+' q'+(r*.12)+' -'+(r*.18)+' '+(r*.25)+' 0Z" fill="#f44a30" stroke="#a81d12" stroke-width="2.4" stroke-linejoin="round"/>'
+      +'<path d="M'+(cx-r*.02)+' '+(cy-r*.3)+' q'+(r*.11)+' -'+(r*.16)+' '+(r*.23)+' 0Z" fill="#e63b2e" stroke="#a81d12" stroke-width="2.4" stroke-linejoin="round"/>';
+  }
+  if(!burnt&&(hasEgg||hasTomato)){
+    s+='<polygon points="'+(cx-r*.56)+','+(cy-r*.13)+' '+(cx-r*.34)+','+(cy-r*.2)+' '+(cx-r*.27)+','+(cy-r*.12)+' '+(cx-r*.46)+','+(cy-r*.05)+'" fill="#ffffff" opacity=".88"/>'
+      +'<polygon points="'+(cx+r*.36)+','+(cy+r*.1)+' '+(cx+r*.54)+','+(cy+r*.04)+' '+(cx+r*.58)+','+(cy+r*.12)+' '+(cx+r*.44)+','+(cy+r*.17)+'" fill="#ffffff" opacity=".8"/>'
+      +'<circle cx="'+(cx+r*.08)+'" cy="'+(cy-r*.18)+'" r="'+(r*.04)+'" fill="#ffffff" opacity=".85"/>';
+  }
   if(mixed){
     s+='<circle cx="'+(cx-r*.35)+'" cy="'+(cy-9)+'" r="3" fill="#2e9e4f"/><circle cx="'+(cx+r*.15)+'" cy="'+(cy-13)+'" r="3" fill="#37b85c"/>'
       +'<circle cx="'+(cx+r*.5)+'" cy="'+(cy+4)+'" r="3" fill="#2e9e4f"/><circle cx="'+(cx-r*.05)+'" cy="'+(cy+9)+'" r="2.6" fill="#37b85c"/>';
@@ -760,17 +788,16 @@ function scallionRings(cx,cy,scale){
   return s;
 }
 /* ---------- 厨房场景 ---------- */
-var PAN={x:269,y:258}; /* viewBox 480x600 中的锅心 */
-function flameSVG(heat){
+var PAN={x:250,y:270}; /* viewBox 480x600 中的锅心 */
+function flameSVG(heat,cx,baseY,spread){
   if(!heat) return "";
-  var h=[0,26,40,56][heat], s='<g class="flame">';
-  var xs=[196,228,260,292,324,352];
-  for(var i=0;i<xs.length;i++){
-    var hh=h*(0.82+((i*37)%30)/100);
-    s+='<path d="M'+(xs[i]-13)+' 322 Q'+(xs[i]-9)+' '+(322-hh*.62)+' '+xs[i]+' '+(322-hh)
-      +' Q'+(xs[i]+9)+' '+(322-hh*.62)+' '+(xs[i]+13)+' 322Z" fill="#ff7b33" stroke="#c24e12" stroke-width="2.4" stroke-linejoin="round"/>'
-      +'<path d="M'+(xs[i]-6)+' 322 Q'+xs[i]+' '+(322-hh*.52)+' '+(xs[i]+6)+' 322Z" fill="#ffb703"/>'
-      +'<path d="M'+(xs[i]-2.6)+' 322 Q'+xs[i]+' '+(322-hh*.26)+' '+(xs[i]+2.6)+' 322Z" fill="#fff3cf"/>';
+  var h=[0,30,46,64][heat], s='<g class="flame">', offs=[-.84,-.52,-.18,.18,.52,.84];
+  for(var i=0;i<offs.length;i++){
+    var x=cx+offs[i]*spread, hh=h*(0.84+((i*37)%28)/100), w=spread*.17;
+    s+='<path d="M'+(x-w)+' '+baseY+' Q'+(x-w*.8)+' '+(baseY-hh*.6)+' '+x+' '+(baseY-hh)
+      +' Q'+(x+w*.8)+' '+(baseY-hh*.6)+' '+(x+w)+' '+baseY+'Z" fill="#ff7a1a" stroke="#c24e12" stroke-width="2.4" stroke-linejoin="round"/>'
+      +'<path d="M'+(x-w*.48)+' '+baseY+' Q'+x+' '+(baseY-hh*.54)+' '+(x+w*.48)+' '+baseY+'Z" fill="#ffb703"/>'
+      +'<path d="M'+(x-w*.2)+' '+baseY+' Q'+x+' '+(baseY-hh*.27)+' '+(x+w*.2)+' '+baseY+'Z" fill="#fff3cf"/>';
   }
   return s+'</g>';
 }
@@ -827,6 +854,11 @@ function panContentsSVG(S){
   if((eggIn||tomIn)&&S.scallion>0&&!(eggIn&&tomIn)){
     s+=scallionRings(cx,cy-4,.8);
   }
+  if((eggIn||tomIn||S.oil>0)&&S.burn<=45){
+    s+='<polygon points="'+(cx-66)+','+(cy-9)+' '+(cx-34)+','+(cy-17)+' '+(cx-25)+','+(cy-8)+' '+(cx-53)+','+(cy-1)+'" fill="#ffffff" opacity=".92"/>'
+      +'<polygon points="'+(cx+30)+','+(cy+9)+' '+(cx+58)+','+(cy+1)+' '+(cx+65)+','+(cy+11)+' '+(cx+42)+','+(cy+18)+'" fill="#ffffff" opacity=".85"/>'
+      +'<circle cx="'+(cx+8)+'" cy="'+(cy-15)+'" r="4.5" fill="#ffffff" opacity=".9"/>';
+  }
   if(S.burn>35&&(eggIn||tomIn)){
     s+=blob(cx-40,cy-6,44,15,"#3d322c",'opacity="'+clamp((S.burn-35)/90,0,.75)+'"')
       +blob(cx+42,cy+4,40,13,"#2b2320",'opacity="'+clamp((S.burn-35)/90,0,.7)+'"');
@@ -838,94 +870,95 @@ function panContentsSVG(S){
   return s;
 }
 function kitchenSVG(S,mood){
-  var tiles="";
-  for(var x=0;x<=480;x+=48) tiles+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="382" stroke="#93d3da" stroke-width="2.5"/>';
-  for(var y=0;y<=382;y+=48) tiles+='<line x1="0" y1="'+y+'" x2="480" y2="'+y+'" stroke="#93d3da" stroke-width="2.5"/>';
   var eggIn=S.eggLoc==="pan", tomIn=S.tomatoLoc==="pan";
-  var steaming=S.heat>0&&(eggIn||tomIn);
-  return '<svg viewBox="0 0 480 520" role="img" aria-label="柴师傅在厨房里指导你做番茄炒蛋" preserveAspectRatio="xMidYMid slice">'
-  +defsSVG()
-  +'<rect width="480" height="520" fill="url(#gWall)"/>'+tiles
-  +'<polygon points="258,150 360,150 448,384 286,384" fill="#fff3cf" opacity=".30"/>'
-  +'<polygon points="300,150 336,150 398,384 340,384" fill="#fff8e0" opacity=".35"/>'
-  +'<rect width="480" height="520" fill="url(#gVignette)"/>'
-  /* 窗户 */
-  +'<g><rect x="252" y="34" width="104" height="112" rx="9" fill="#fff8ec" stroke="#241a12" stroke-width="4"/>'
-  +'<rect x="262" y="44" width="84" height="92" fill="#aee3f2"/>'
-  +'<circle cx="326" cy="68" r="14" fill="#ffb703" stroke="#241a12" stroke-width="3"/>'
-  +'<path d="M326 46 v-7 M326 97 v-7 M304 68 h-7 M355 68 h-7 M311 53 l-5 -5 M346 88 l-5 -5" stroke="#f59e0b" stroke-width="3.4" stroke-linecap="round"/>'
-  +'<ellipse cx="286" cy="112" rx="20" ry="9" fill="#fff"/><ellipse cx="322" cy="120" rx="24" ry="10" fill="#fff"/>'
-  +'<line x1="304" y1="34" x2="304" y2="146" stroke="#241a12" stroke-width="3.5"/><line x1="252" y1="90" x2="356" y2="90" stroke="#241a12" stroke-width="3.5"/>'
-  +'<rect x="244" y="146" width="120" height="10" rx="4" fill="url(#gWood)" stroke="#241a12" stroke-width="3"/>'
-  /* 窗台小盆栽 */
-  +'<path d="M268 146 l4 -18 h20 l4 18Z" fill="#c96f4a" stroke="#241a12" stroke-width="3" stroke-linejoin="round"/>'
-  +'<path d="M282 128 q-12 -16 -22 -14 q4 14 18 16 M282 128 q0 -20 10 -26 q6 14 -6 26 M282 128 q12 -14 22 -12 q-4 14 -18 14" fill="#37b85c" stroke="#1f7a3a" stroke-width="2.6" stroke-linejoin="round"/></g>'
-  /* 火字牌 + 挂勺 */
-  +'<g><circle cx="222" cy="66" r="27" fill="#e63b2e" stroke="#241a12" stroke-width="3.5"/>'
-  +'<circle cx="222" cy="66" r="21" fill="none" stroke="#ffb59d" stroke-width="2.4" stroke-dasharray="4 4"/>'
-  +'<text x="222" y="79" text-anchor="middle" font-size="29" font-weight="900" fill="#fff">火</text>'
-  +'<path d="M222 108 v36" stroke="#8a5a33" stroke-width="6" stroke-linecap="round"/>'
-  +'<ellipse cx="222" cy="158" rx="14" ry="11" fill="url(#gMetal)" stroke="#241a12" stroke-width="3"/></g>'
-  /* 右侧小架（盘子位） */
-  +'<rect x="384" y="196" width="90" height="11" rx="5" fill="url(#gWood)" stroke="#241a12" stroke-width="3"/>'
-  +'<path d="M396 207 l-6 16 M462 207 l6 16" stroke="#8a5a33" stroke-width="5" stroke-linecap="round"/>'
-  +nest(toolSVG("oil"),388,157,40)+nest(toolSVG("salt"),428,161,36)
-  /* 师傅 */
-  +chef(mood)
-  /* 台面 */
-  +'<rect x="0" y="382" width="480" height="138" fill="url(#gWood)"/>'
-  +'<rect x="0" y="382" width="480" height="13" fill="#8a5a33"/>'
-  +'<path d="M0 430 q120 -8 240 0 q120 8 240 0 M0 486 q120 -8 240 0 q120 8 240 0" stroke="#9c6536" stroke-width="3.4" fill="none" opacity=".65"/>'
-  +'<path d="M60 452 q26 -6 52 0 M330 512 q30 -6 60 0 M120 500 q26 -6 52 0" stroke="#8a5a33" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>'
-  /* 菜板（番茄位） */
-  +'<g><ellipse cx="101" cy="430" rx="86" ry="17" fill="#241a12" opacity=".16"/>'
-  +'<rect x="18" y="392" width="166" height="40" rx="12" fill="url(#gBoard)" stroke="#241a12" stroke-width="4"/>'
-  +'<path d="M32 406 q70 -7 138 0 M32 420 q70 -7 138 0" stroke="#c98f5f" stroke-width="3.2" fill="none" opacity=".8"/>'
-  +'<circle cx="168" cy="412" r="6" fill="none" stroke="#a8743f" stroke-width="3.4"/></g>'
-  /* 蛋碗垫 */
-  +'<ellipse cx="379" cy="432" rx="72" ry="14" fill="#241a12" opacity=".15"/>'
-  +'<ellipse cx="379" cy="426" rx="64" ry="12" fill="#12808a" opacity=".32"/>'
-  /* 灶台 */
-  +'<g><rect x="148" y="296" width="262" height="96" rx="12" fill="#3a3430" stroke="#241a12" stroke-width="4"/>'
-  +'<rect x="148" y="296" width="262" height="20" rx="10" fill="#57504a"/>'
-  +'<ellipse cx="269" cy="322" rx="96" ry="15" fill="#211c18"/>'
-  +'<path d="M196 312 l146 20 M342 312 l-146 20 M269 306 v32" stroke="#141110" stroke-width="7" stroke-linecap="round"/>'
-  +'<circle cx="180" cy="356" r="7" fill="#e63b2e" stroke="#241a12" stroke-width="2.6"/>'
-  +'<path d="M352 350 h44 M352 364 h44" stroke="#6b6157" stroke-width="5" stroke-linecap="round"/></g>'
-  +'<g id="flameG">'+flameSVG(S.heat)+'</g>'
-  /* 锅 */
-  +'<g id="panG">'
-  +'<ellipse cx="'+PAN.x+'" cy="'+(PAN.y+52)+'" rx="118" ry="17" fill="#241a12" opacity=".22"/>'
-  +'<rect x="372" y="'+(PAN.y-13)+'" width="86" height="20" rx="10" fill="#2b2521" stroke="#241a12" stroke-width="3.5"/>'
-  +'<path d="M384 '+(PAN.y-6)+' h62" stroke="#57504a" stroke-width="5" stroke-linecap="round"/>'
-  +'<circle cx="444" cy="'+(PAN.y-3)+'" r="4.5" fill="#141110"/>'
-  +'<path d="M'+(PAN.x-118)+' '+(PAN.y-16)+' Q'+PAN.x+' '+(PAN.y+86)+' '+(PAN.x+118)+' '+(PAN.y-16)+'Z" fill="url(#gPan)" stroke="#241a12" stroke-width="4.5" stroke-linejoin="round"/>'
-  +'<ellipse cx="'+PAN.x+'" cy="'+(PAN.y-16)+'" rx="118" ry="40" fill="#57504a" stroke="#241a12" stroke-width="4"/>'
-  +'<ellipse cx="'+PAN.x+'" cy="'+(PAN.y-15)+'" rx="106" ry="34" fill="#38312b"/>'
-  +'<g id="panContents" transform="translate(0 -13)">'+panContentsSVG(S)+'</g>'
-  +'<path d="M'+(PAN.x-104)+' '+(PAN.y-26)+' q30 -13 66 -14" stroke="#a89c90" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>'
-  +'<circle cx="'+(PAN.x+96)+'" cy="'+(PAN.y+2)+'" r="4" fill="#a89c90"/><circle cx="'+(PAN.x+104)+'" cy="'+(PAN.y-8)+'" r="4" fill="#a89c90"/>'
-  +'</g>'
-  +'<g id="steamG">'+(steaming?steam(PAN.x,PAN.y-66,S.heat>=3?3:2,S.heat>=3):"")+'</g>'
+  var close=eggIn||tomIn;
+  var head='<svg viewBox="0 0 480 520" role="img" aria-label="柴师傅在厨房里指导你做番茄炒蛋" preserveAspectRatio="xMidYMid slice">'
+    +defsSVG()
+    +'<rect width="480" height="520" fill="url(#gWall)"/>'
+    +'<rect y="186" width="480" height="76" fill="#cfe0d2"/>'
+    +'<rect y="186" width="480" height="4" fill="#a9c6b2"/>';
+  if(close){
+    /* 食物特写：锅占满画面，暖橙灶火 vs 冷色环境 */
+    return head
+    +'<rect x="8" y="130" width="116" height="10" rx="5" fill="url(#gWood)" stroke="#2b2118" stroke-width="3"/>'
+    +'<rect x="352" y="186" width="116" height="10" rx="5" fill="#cfe0d2" stroke="#2b2118" stroke-width="3"/>'
+    +'<rect y="452" width="480" height="68" fill="url(#gWood)"/>'
+    +'<rect y="452" width="480" height="10" fill="#b98d5f"/>'
+    +'<ellipse cx="258" cy="440" rx="205" ry="44" fill="#ff7a1a" opacity=".26"/>'
+    +flameSVG(S.heat,258,464,178)
+    +'<ellipse cx="46" cy="302" rx="27" ry="16" fill="#2e2a27" stroke="#2b2118" stroke-width="3.5"/>'
+    +'<ellipse cx="470" cy="302" rx="27" ry="16" fill="#2e2a27" stroke="#2b2118" stroke-width="3.5"/>'
+    +'<path d="M52 274 C70 402 150 454 258 454 C366 454 446 402 464 274Z" fill="url(#gPan)" stroke="#2b2118" stroke-width="4.5" stroke-linejoin="round"/>'
+    +'<ellipse cx="258" cy="274" rx="206" ry="68" fill="#6b625a" stroke="#2b2118" stroke-width="4"/>'
+    +'<ellipse cx="258" cy="274" rx="190" ry="58" fill="#4a423c"/>'
+    +'<g transform="translate(258 266) scale(1.95 1.5) translate(-250 -268)">'+panContentsSVG(S)+'</g>'
+    +'<path d="M84 250 q72 -36 156 -40" stroke="#cfc4b8" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>'
+    +(S.heat>0?steam(258,198,3,S.heat>=3):"")
+    +'<g transform="translate(-4 304) scale(0.56)">'+chef(mood)+'</g>'
+    +'</svg>';
+  }
+  /* 正面舞台：左食材 · 中灶台（腰部高）· 右成品，师傅站台面前约占屏高 1/3 */
+  return head
+  /* 窗（唯一墙面装饰，低饱和） */
+  +'<g><rect x="196" y="30" width="88" height="92" rx="8" fill="#e9dcc3" stroke="#2b2118" stroke-width="3.5"/>'
+  +'<rect x="205" y="39" width="70" height="74" fill="#dcebe0"/>'
+  +'<circle cx="256" cy="60" r="11" fill="#f2c14e"/>'
+  +'<path d="M205 96 q18 -18 36 -6 q16 10 34 -2 v25 h-70Z" fill="#a9c6b2"/>'
+  +'<line x1="240" y1="30" x2="240" y2="122" stroke="#2b2118" stroke-width="3"/></g>'
+  /* 台面 + 柜门 */
+  +'<rect y="262" width="480" height="148" fill="#e3c9a0"/>'
+  +'<rect y="262" width="480" height="8" fill="#c9a678"/>'
+  +'<rect y="410" width="480" height="110" fill="url(#gWood)"/>'
+  +'<rect y="410" width="480" height="10" fill="#b98d5f"/>'
+  +'<rect x="156" y="432" width="132" height="62" rx="7" fill="none" stroke="#a87f52" stroke-width="3.5" opacity=".75"/>'
+  +'<rect x="312" y="432" width="132" height="62" rx="7" fill="none" stroke="#a87f52" stroke-width="3.5" opacity=".75"/>'
+  +'<circle cx="222" cy="463" r="5" fill="#8a653c"/><circle cx="378" cy="463" r="5" fill="#8a653c"/>'
+  /* 左：食材台（浅木菜板） */
+  +'<ellipse cx="85" cy="312" rx="76" ry="10" fill="#2b2118" opacity=".14"/>'
+  +'<rect x="14" y="282" width="142" height="30" rx="10" fill="url(#gBoard)" stroke="#2b2118" stroke-width="3.5"/>'
+  +'<path d="M28 297 q57 -5 114 0" stroke="#c9a678" stroke-width="3" fill="none" opacity=".8"/>'
+  /* 右：成品台（薄荷绿托盘） */
+  +'<ellipse cx="407" cy="312" rx="64" ry="10" fill="#2b2118" opacity=".14"/>'
+  +'<rect x="348" y="282" width="118" height="30" rx="10" fill="#cfe0d2" stroke="#2b2118" stroke-width="3.5"/>'
+  +'<rect x="358" y="289" width="98" height="16" rx="8" fill="none" stroke="#8fb59c" stroke-width="3"/>'
+  /* 中：灶台 */
+  +'<rect x="162" y="272" width="176" height="94" rx="13" fill="#3a3f3d" stroke="#2b2118" stroke-width="3.5"/>'
+  +'<ellipse cx="250" cy="280" rx="88" ry="15" fill="#26292a"/>'
+  +'<circle cx="196" cy="330" r="11" fill="#6b625a" stroke="#2b2118" stroke-width="3"/>'
+  +'<circle cx="250" cy="330" r="11" fill="#6b625a" stroke="#2b2118" stroke-width="3"/>'
+  +'<circle cx="304" cy="330" r="11" fill="#6b625a" stroke="#2b2118" stroke-width="3"/>'
+  +'<path d="M196 322 v-7 M250 322 v-7 M304 322 v-7" stroke="#ffb703" stroke-width="3.4" stroke-linecap="round"/>'
+  +flameSVG(S.heat,250,332,88)
+  /* 锅（腰部高度） */
+  +'<rect x="334" y="240" width="46" height="17" rx="8" fill="#2e2a27" stroke="#2b2118" stroke-width="3.5"/>'
+  +'<circle cx="368" cy="248" r="4" fill="#141110"/>'
+  +'<path d="M158 254 C166 312 202 340 250 340 C298 340 334 312 342 254Z" fill="url(#gPan)" stroke="#2b2118" stroke-width="4" stroke-linejoin="round"/>'
+  +'<ellipse cx="250" cy="254" rx="92" ry="31" fill="#6b625a" stroke="#2b2118" stroke-width="3.5"/>'
+  +'<ellipse cx="250" cy="254" rx="80" ry="25" fill="#4a423c"/>'
+  +'<g transform="translate(250 254) scale(0.84 0.82) translate(-250 -268)">'+panContentsSVG(S)+'</g>'
+  +'<path d="M178 240 q30 -13 64 -14" stroke="#cfc4b8" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>'
+  +(S.heat>0?steam(250,212,2,false):"")
+  /* 师傅前景 */
+  +'<g transform="translate(-4 302) scale(0.56)">'+chef(mood)+'</g>'
   +'</svg>';
 }
 function finalSceneSVG(S,mood,score){
   var burnt=S.burn>45||score<45;
-  return '<svg viewBox="0 0 480 680" role="img" aria-label="柴师傅评价你做的番茄炒蛋" preserveAspectRatio="xMidYMid slice">'
+  return '<svg viewBox="0 0 480 600" role="img" aria-label="柴师傅评价你做的番茄炒蛋" preserveAspectRatio="xMidYMid slice">'
   +defsSVG()
-  +'<rect width="480" height="680" fill="#ffe9c4"/>'
-  +'<g opacity=".5">'+(function(){var s="";for(var i=0;i<12;i++){s+='<path d="M240 340 L'+(240+Math.cos(i*Math.PI/6)*420)+' '+(340+Math.sin(i*Math.PI/6)*420)+' L'+(240+Math.cos((i+.5)*Math.PI/6)*420)+' '+(340+Math.sin((i+.5)*Math.PI/6)*420)+'Z" fill="'+(i%2?"#ffd98a":"#fff3d6")+'"/>';}return s;})()+'</g>'
-  +'<g transform="translate(-14 46) scale(1.12)">'+chef(mood)+'</g>'
-  +'<rect x="0" y="488" width="480" height="192" fill="url(#gWood)"/>'
-  +'<rect x="0" y="488" width="480" height="13" fill="#8a5a33"/>'
-  +'<ellipse cx="316" cy="548" rx="132" ry="22" fill="#241a12" opacity=".18"/>'
-  +'<ellipse cx="316" cy="526" rx="128" ry="52" fill="url(#gCeramic)" stroke="#241a12" stroke-width="4.5"/>'
-  +'<ellipse cx="316" cy="518" rx="104" ry="40" fill="#ffe9d6"/>'
-  +dishMound(316,510,92,S.eggLoc!=="bowl",S.tomatoLoc!=="board",burnt?80:S.burn,S.scallion>0)
-  +(score>=65&&!burnt?steam(316,444,3,false):"")
-  +'<path d="M196 412 l5 15 15 5 -15 5 -5 15 -5 -15 -15 -5 15 -5Z" fill="#ffb703" stroke="#241a12" stroke-width="2.5"/>'
-  +'<path d="M448 370 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4Z" fill="#ffb703" stroke="#241a12" stroke-width="2.5"/>'
-  +'<path d="M428 456 L362 512 M456 470 L386 522" stroke="#8a5a33" stroke-width="8" stroke-linecap="round"/>'
+  +'<rect width="480" height="600" fill="#f6efdd"/>'
+  +'<rect y="150" width="480" height="150" fill="#dde8d8"/>'
+  +(burnt?"":concentration(272,306))
+  +'<rect y="478" width="480" height="122" fill="url(#gWood)"/>'
+  +'<rect y="478" width="480" height="10" fill="#b98d5f"/>'
+  +'<ellipse cx="272" cy="392" rx="196" ry="26" fill="#2b2118" opacity=".16"/>'
+  +'<ellipse cx="272" cy="306" rx="194" ry="78" fill="url(#gCeramic)" stroke="#2b2118" stroke-width="4.5"/>'
+  +'<ellipse cx="272" cy="298" rx="166" ry="62" fill="#ffe9d6"/>'
+  +dishMound(272,292,150,S.eggLoc!=="bowl",S.tomatoLoc!=="board",burnt?80:S.burn,S.scallion>0)
+  +(burnt?"":steam(272,196,3,false))
+  +(burnt?"":sparkle(92,150,19)+sparkle(440,168,15)+sparkle(424,398,17)+sparkle(128,412,13))
+  +'<path d="M458 208 L356 288 M472 232 L368 306" stroke="#8a653c" stroke-width="8" stroke-linecap="round"/>'
+  +'<g transform="translate(-2 388) scale(0.52)">'+chef(mood)+'</g>'
   +'</svg>';
 }
 /* ============================================================
@@ -949,49 +982,49 @@ var DISH={
   steps:[
     {caption:"第1格 · 切番茄", chef:"番茄先收拾。", mood:"deadpan", q:"番茄怎么切？",
      scene:{heat:0,oil:0,eggLoc:"bowl",tomatoLoc:"board",eggDone:0,tomCook:0,burn:0,scallion:0},
-     props:[["tomato0",34,296,134],["eggRaw",318,318,126],["knife",196,438,96]],
+     props:[["tomato0",22,158,126],["eggRaw",356,208,102],["knife",202,372,88]],
      options:[
        {t:"滚刀块，块块带瓤", icon:"tomatoCut", ok:true, praise:"对。记住。", tip:"滚刀块受热面大，出汁快又不烂。"},
        {t:"切成薄片", icon:"knife", reason:"薄片一下锅就烂成水，口感没了。"},
        {t:"整颗直接下锅", icon:"tomato0", reason:"整颗焖不透，皮还塞牙。"}]},
     {caption:"第2格 · 调蛋液", chef:"蛋别直接下锅。", mood:"deadpan", q:"蛋液怎么调？",
      scene:{heat:0,oil:0,eggLoc:"bowl",tomatoLoc:"board",eggDone:0,tomCook:0,burn:0,scallion:0},
-     props:[["tomatoCut",30,302,142],["eggBeaten",318,318,126],["whisk",206,432,92],["salt",330,436,76]],
+     props:[["tomatoCut",18,168,134],["eggBeaten",354,206,106],["whisk",208,318,76],["salt",386,320,72]],
      options:[
        {t:"加一勺水一撮盐，打到起泡", icon:"whisk", ok:true, praise:"嗯，像样了。", tip:"水让蛋更嫩，盐提前入味。"},
        {t:"加半碗水，越多越嫩", icon:"water", reason:"水太多，炒出来稀汤寡水。"},
        {t:"不打散，直接倒", icon:"eggRaw", reason:"蛋黄蛋白各过各的，腥还不匀。"}]},
     {caption:"第3格 · 先炒谁", chef:"顺序错，全盘错。", mood:"proud", q:"热锅下油，先炒谁？",
      scene:{heat:3,oil:18,eggLoc:"bowl",tomatoLoc:"board",eggDone:0,tomCook:0,burn:0,scallion:0,oilSmoke:0},
-     props:[["tomatoCut",30,302,142],["eggBeaten",318,318,126],["oil",212,430,84],["spatula",322,432,90]],
+     props:[["tomatoCut",18,168,134],["eggBeaten",354,206,106],["oil",214,314,74],["spatula",332,318,82]],
      options:[
        {t:"先炒蛋，盛出备用", icon:"eggBeaten", ok:true, praise:"对路。", tip:"蛋先定型，才不会被番茄汁泡老。"},
        {t:"先炒番茄，再下蛋", icon:"tomatoCut", reason:"蛋吸满番茄水，又老又碎。"},
        {t:"蛋和番茄一起下锅", icon:"spatula", reason:"一个要快一个要慢，必翻车。"}]},
     {caption:"第4格 · 蛋的火候", chef:"盯着蛋，别走神。", mood:"deadpan", q:"蛋炒到啥样盛出？",
      scene:{heat:3,oil:18,eggLoc:"pan",tomatoLoc:"board",eggDone:70,tomCook:0,burn:0,scallion:0},
-     props:[["tomatoCut",30,302,142],["plateEmpty",322,330,122],["spatula",216,432,92]],
+     props:[["tomatoCut",18,46,96],["plateEmpty",336,398,134],["spatula",240,404,94]],
      options:[
        {t:"七成熟，中间还微湿", icon:"spatula", ok:true, praise:"手稳。", tip:"余温会焖熟，回锅正好嫩。"},
        {t:"炒到金黄焦边", icon:"oil", reason:"已经老了，回锅更柴。"},
        {t:"还没凝固就盛出", icon:"eggRaw", reason:"稀蛋液回锅，成一锅糊。"}]},
     {caption:"第5格 · 盐和糖", chef:"番茄下锅了。", mood:"proud", q:"盐和糖怎么放？",
      scene:{heat:2,oil:8,eggLoc:"plate",tomatoLoc:"pan",eggDone:70,tomCook:35,burn:0,scallion:0},
-     props:[["plateEgg",322,330,122],["salt",196,434,80],["sugar",292,434,80],["spatula",388,434,84]],
+     props:[["plateEgg",354,104,112],["salt",226,408,78],["sugar",316,408,78],["spatula",402,404,80]],
      options:[
        {t:"先盐出汁，再糖平酸", icon:"salt", ok:true, praise:"懂行。", tip:"盐逼出番茄汁，糖只平衡酸味。"},
        {t:"只放糖，不放盐", icon:"sugar", reason:"甜腻没底味，汁也出不来。"},
        {t:"出锅前才放盐", icon:"salt", reason:"番茄不出汁，炒半天还是干的。"}]},
     {caption:"第6格 · 等汁", chef:"等汁，别急。", mood:"deadpan", q:"啥时候让蛋回锅？",
      scene:{heat:2,oil:8,eggLoc:"plate",tomatoLoc:"pan",eggDone:70,tomCook:92,burn:0,scallion:0},
-     props:[["plateEgg",322,330,122],["spatula",216,432,92],["scallion",330,436,88]],
+     props:[["plateEgg",354,104,112],["spatula",256,404,92],["scallion",368,400,96]],
      options:[
        {t:"番茄出沙、汁变浓时", icon:"tomatoCut", ok:true, praise:"时机对了。", tip:"浓汁才能裹住蛋，味道才合体。"},
        {t:"番茄刚下锅就回锅", icon:"eggBeaten", reason:"蛋泡在生番茄水里，又腥又老。"},
        {t:"番茄炒干贴锅再回", icon:"oil", reason:"汁没了，只剩糊味。"}]},
     {caption:"第7格 · 收尾", chef:"最后一下，手快。", mood:"proud", q:"回锅后怎么收尾？",
      scene:{heat:3,oil:8,eggLoc:"pan",tomatoLoc:"pan",eggDone:85,tomCook:95,burn:0,scallion:0},
-     props:[["plateEmpty",322,330,122],["scallion",200,434,92],["spatula",322,432,90]],
+     props:[["plateEmpty",354,104,112],["scallion",238,402,96],["spatula",366,402,90]],
      options:[
        {t:"大火快炒半分钟，撒葱花出锅", icon:"scallion", ok:true, praise:"出锅！", tip:"快炒裹汁，葱花靠余温出香。"},
        {t:"小火慢炖五分钟", icon:"oil", reason:"蛋越炖越老，汁也收干了。"},
