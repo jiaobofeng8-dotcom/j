@@ -77,16 +77,16 @@
   .steps.closed ol{display:none}
   /* ---------- 厨房舞台 ---------- */
   .panel{position:relative; border:4px solid var(--ink); background:#bfe8ec; overflow:hidden;
-    aspect-ratio:480/680; box-shadow:5px 5px 0 var(--ink);
-    touch-action:none; user-select:none; -webkit-user-select:none}
+    aspect-ratio:480/520; box-shadow:5px 5px 0 var(--ink);
+    user-select:none; -webkit-user-select:none}
   .panel.shake{animation:shake .45s ease}
   @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px) rotate(-.6deg)}45%{transform:translateX(6px) rotate(.6deg)}70%{transform:translateX(-4px)}}
   #sceneWrap{position:absolute; inset:0}
   #sceneWrap svg{display:block; width:100%; height:100%}
-  .caption{position:absolute; top:10px; left:10px; z-index:12; background:var(--yolk); border:3px solid var(--ink);
+  .caption{position:absolute; bottom:10px; left:10px; z-index:12; background:var(--yolk); border:3px solid var(--ink);
     font-weight:900; font-size:13px; padding:3px 10px; transform:rotate(-2deg);
     box-shadow:2.5px 2.5px 0 var(--ink); pointer-events:none; white-space:nowrap}
-  .bubble{position:absolute; top:12px; right:12px; z-index:12; max-width:46%; background:#fff;
+  .bubble{position:absolute; top:56px; right:12px; z-index:12; max-width:46%; background:#fff;
     border:3px solid var(--ink); border-radius:18px; padding:7px 12px; font-size:16px; font-weight:900;
     line-height:1.35; pointer-events:none}
   .bubble::after{content:""; position:absolute; left:16px; bottom:-11px; width:15px; height:15px; background:#fff;
@@ -214,6 +214,54 @@
     padding:11px 18px; border-radius:999px; opacity:0; pointer-events:none; transition:.25s;
     max-width:calc(100vw - 40px); text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.35)}
   .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  /* ---------- 选择题 ---------- */
+  .progress{display:flex; align-items:center; gap:6px; margin:2px 2px 10px}
+  .progress .seg{flex:1; height:11px; border:2.5px solid var(--ink); background:#fff; border-radius:99px}
+  .progress .seg.done{background:var(--good)}
+  .progress .seg.now{background:var(--yolk)}
+  .timer-chip{flex:none; font-size:13px; font-weight:900; background:#fff; border:2.5px solid var(--ink);
+    border-radius:999px; padding:2px 10px; box-shadow:2px 2px 0 var(--ink)}
+  .panel.final{aspect-ratio:480/600}
+  .caption.bad{background:var(--red); color:#fff}
+  .stamp{position:absolute; right:14px; bottom:16px; z-index:14; font-family:"ZCOOL KuaiLe",sans-serif;
+    font-size:44px; color:var(--good); border:5px solid var(--good); border-radius:12px; padding:0 14px;
+    transform:rotate(-12deg) scale(1.7); opacity:0; visibility:hidden; pointer-events:none; background:rgba(255,255,255,.82)}
+  .stamp.bad{color:var(--red); border-color:var(--red)}
+  .stamp.show{visibility:visible; animation:stampin .32s cubic-bezier(.2,2,.4,1) both}
+  @keyframes stampin{0%{opacity:0; transform:rotate(-12deg) scale(1.7)}100%{opacity:1; transform:rotate(-12deg) scale(1)}}
+  .question{margin:14px 2px 10px; background:linear-gradient(transparent 62%, #ffd166 62%, #ffd166 94%, transparent 94%); display:inline-block; padding:0 6px; font-family:"ZCOOL KuaiLe",sans-serif; font-weight:400;
+    font-size:clamp(24px,6.4vw,30px); line-height:1.25}
+  .options{display:grid; gap:10px}
+  .opt{display:flex; align-items:center; gap:12px; text-align:left; width:100%;
+    border:3.5px solid var(--ink); background:var(--card); padding:9px 13px 9px 9px;
+    box-shadow:4px 4px 0 var(--ink); font-size:17px; font-weight:900; line-height:1.4; min-height:64px}
+  .opt:active{transform:translate(3px,3px); box-shadow:1px 1px 0 var(--ink)}
+  .opt-icon{flex:none; width:52px; height:52px; display:grid; place-items:center;
+    background:linear-gradient(150deg,#fff8e0,#ffe3a8); border:2.5px solid var(--ink); border-radius:12px; overflow:hidden}
+  .opt-icon svg{width:46px; height:46px; display:block}
+  .opt-text{flex:1}
+  .opt-letter{flex:none; width:30px; height:30px; border-radius:50%; border:2.5px solid var(--ink);
+    background:#fff; display:grid; place-items:center; font-size:15px}
+  .opt.correct{background:#dff5e2; border-color:var(--good); box-shadow:4px 4px 0 var(--good)}
+  .opt.correct .opt-letter{background:var(--good); color:#fff}
+  .opt.wrong{background:#fde3df; border-color:var(--red); box-shadow:4px 4px 0 var(--red);
+    animation:shake .45s ease}
+  .opt.wrong .opt-letter{background:var(--red); color:#fff}
+  .opt:disabled{opacity:.75; cursor:default}
+  .opt.correct:disabled{opacity:1}
+  .tipbar{margin-top:12px; border:3px dashed var(--teal-d); background:#e8f7f5; padding:10px 14px;
+    font-size:15.5px; font-weight:700; line-height:1.5; opacity:0; transform:translateY(6px);
+    transition:.25s; min-height:52px; visibility:hidden}
+  .tipbar b{display:inline-block; background:var(--teal); color:#fff; border:2px solid var(--ink);
+    padding:0 8px; margin-right:9px; font-size:13px; transform:rotate(-2deg)}
+  .tipbar.show{opacity:1; transform:none; visibility:visible}
+  .fail-card{margin-top:14px; border:4px solid var(--ink); background:var(--card);
+    box-shadow:5px 5px 0 var(--ink); padding:16px; text-align:center}
+  .fail-reason{margin:0 0 14px; font-size:19px; font-weight:900; line-height:1.55}
+  .fail-card .big-btn{width:100%}
+  .g-name{white-space:normal; line-height:1.2}
+  .r-mantra{margin:13px 0 0; font-weight:900; color:var(--red-d); font-size:14.5px; line-height:1.6}
   @media (max-width:480px){
     h1{font-size:24px} .subtitle{font-size:12px} .ep-badge{font-size:13px; padding:3px 7px 1px}
     .icon-btn{width:39px; height:39px; min-height:39px} .head-row{gap:8px} .head-btns{gap:6px}
@@ -232,14 +280,14 @@
 </head>
 <body>
 <div class="side-note left" aria-hidden="true">柴师傅的厨房</div>
-<div class="side-note right" aria-hidden="true">你动手 · 他骂街</div>
+<div class="side-note right" aria-hidden="true">选对出锅 · 选错翻车</div>
 <div class="wrap">
   <header>
     <div class="head-row">
       <div class="ep-badge">第1话</div>
       <div>
         <h1>柴师傅的厨房</h1>
-        <p class="subtitle">番茄炒蛋 · 自由发挥，他最后算账</p>
+        <p class="subtitle">番茄炒蛋 · 7格选择，60秒出锅</p>
       </div>
       <div class="head-btns">
         <button class="icon-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="音效开关" title="音效">♪</button>
@@ -254,9 +302,8 @@
 <script>
 "use strict";
 /* ============================================================
-   柴师傅番茄炒蛋 · 自由操作版
-   所有食材 / 调料 / 用具摆在一张台面上，玩家自由拖拽操作，
-   柴师傅只旁观毒舌，最后出锅统一评价 + 指导。
+   柴师傅番茄炒蛋 · 选择题版
+   7 格漫画选择题，柴师傅毒舌指导；选对掉窍门，选错翻车重来。
    ============================================================ */
 var stage=document.getElementById("stage");
 var toastEl=document.getElementById("toast");
@@ -324,6 +371,8 @@ function defsSVG(){
   +'<linearGradient id="gOil" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe08a"/><stop offset="100%" stop-color="#eda90c"/></linearGradient>'
   +'<radialGradient id="gHand" cx="40%" cy="30%" r="85%"><stop offset="0%" stop-color="#f8c79b"/><stop offset="60%" stop-color="#f0ab77"/><stop offset="100%" stop-color="#dd8f57"/></radialGradient>'
   +'<radialGradient id="gSauce" cx="45%" cy="35%" r="80%"><stop offset="0%" stop-color="#f2603c"/><stop offset="60%" stop-color="#dd3520"/><stop offset="100%" stop-color="#b92418"/></radialGradient>'
+  +'<radialGradient id="gVignette" cx="50%" cy="42%" r="78%"><stop offset="62%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#241a12" stop-opacity=".16"/></radialGradient>'
+  +'<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d8f2f0"/><stop offset="55%" stop-color="#a8dde2"/><stop offset="100%" stop-color="#7fc6cf"/></linearGradient>'
   +'<filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>'
   +'</defs>';
 }
@@ -442,6 +491,12 @@ function chef(mood){
     +'<rect x="-35" y="25" width="70" height="21" rx="7" fill="#fff" stroke="#241a12" stroke-width="5"/>'
     +'<path d="M-35 36 h70" stroke="#e3d5c2" stroke-width="3.5"/>'
     +'<circle cx="23" cy="35" r="7.5" fill="#e63b2e" stroke="#241a12" stroke-width="3.5"/></g>'
+    /* 轮廓光 + 衣褶 + 围裙走线 */
+    +'<path d="M168 62 Q184 108 174 162" stroke="#e9d5ff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/>'
+    +'<path d="M40 66 Q28 112 38 160" stroke="#d9b8f2" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>'
+    +'<path d="M52 286 Q46 336 52 388 M148 286 Q154 336 148 388" stroke="#b06a03" stroke-width="4.5" fill="none" stroke-linecap="round" opacity=".65"/>'
+    +'<path d="M76 306 L80 394 M124 306 L120 394" stroke="#37c8d4" stroke-width="3" stroke-dasharray="6 5" fill="none" opacity=".8"/>'
+    +'<ellipse cx="100" cy="228" rx="34" ry="9" fill="#4a2a73" opacity=".28"/>'
     +'</g></g>';
 }
 
@@ -516,6 +571,10 @@ function tomatoSVG(cuts){
     +'<path d="M70 26 L76 12 Q78 7 82 10 Q84 15 79 22 L84 30 Q70 36 56 30 L61 22 Q56 15 58 10 Q62 7 64 12Z" fill="#2e9e4f" stroke="#241a12" stroke-width="3" stroke-linejoin="round"/>'
     +'<path d="M70 30 Q52 22 40 30 Q54 38 70 34 Q86 38 100 30 Q88 22 70 30Z" fill="#37b85c" stroke="#241a12" stroke-width="3" stroke-linejoin="round"/>'
     +'<circle cx="70" cy="30" r="6" fill="#1f7a3a" stroke="#241a12" stroke-width="2.5"/>'
+    +'<path d="M62 28 Q50 26 42 30 M78 28 Q90 26 98 30" stroke="#1f7a3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    +'<path d="M34 58 Q30 82 40 104" stroke="#ffb59d" stroke-width="6" fill="none" stroke-linecap="round" opacity=".75"/>'
+    +'<circle cx="104" cy="112" r="4" fill="#f2603c" opacity=".85"/><circle cx="112" cy="102" r="2.8" fill="#f2603c" opacity=".8"/>'
+    +'<circle cx="30" cy="116" r="3.2" fill="#f2603c" opacity=".8"/>'
     +'</svg>';
   }
   if(cuts>=8){ /* 切成丁 */
@@ -614,6 +673,10 @@ function dishMound(cx,cy,r,hasEgg,hasTomato,burnt,mixed){
   if(hasTomato&&hasEgg){
     s+=blob(cx-r*.15,cy+7,r*.3,r*.15,"#e63b2e")+blob(cx+r*.45,cy-11,r*.22,r*.12,"#f44a30");
     s+='<circle cx="'+(cx-r*.3)+'" cy="'+(cy-8)+'" r="2.2" fill="#ffe9b8"/><circle cx="'+(cx+r*.2)+'" cy="'+(cy+2)+'" r="2.2" fill="#ffe9b8"/>';
+  }
+  if(hasTomato&&!burnt){
+    s+='<ellipse cx="'+(cx-r*.34)+'" cy="'+(cy-6)+'" rx="'+(r*.3)+'" ry="'+(r*.1)+'" fill="#ffb59d" opacity=".55" transform="rotate(-12 '+(cx-r*.34)+' '+(cy-6)+')"/>'
+      +'<ellipse cx="'+(cx+r*.42)+'" cy="'+(cy+7)+'" rx="'+(r*.24)+'" ry="'+(r*.08)+'" fill="#ff9a7a" opacity=".5" transform="rotate(-8 '+(cx+r*.42)+' '+(cy+7)+')"/>';
   }
   if(mixed){
     s+='<circle cx="'+(cx-r*.35)+'" cy="'+(cy-9)+'" r="3" fill="#2e9e4f"/><circle cx="'+(cx+r*.15)+'" cy="'+(cy-13)+'" r="3" fill="#37b85c"/>'
@@ -780,9 +843,12 @@ function kitchenSVG(S,mood){
   for(var y=0;y<=382;y+=48) tiles+='<line x1="0" y1="'+y+'" x2="480" y2="'+y+'" stroke="#93d3da" stroke-width="2.5"/>';
   var eggIn=S.eggLoc==="pan", tomIn=S.tomatoLoc==="pan";
   var steaming=S.heat>0&&(eggIn||tomIn);
-  return '<svg viewBox="0 0 480 680" role="img" aria-label="柴师傅在旁边看着，你在台面上自由做番茄炒蛋" preserveAspectRatio="xMidYMid slice">'
+  return '<svg viewBox="0 0 480 520" role="img" aria-label="柴师傅在厨房里指导你做番茄炒蛋" preserveAspectRatio="xMidYMid slice">'
   +defsSVG()
-  +'<rect width="480" height="600" fill="#bfe8ec"/>'+tiles
+  +'<rect width="480" height="520" fill="url(#gWall)"/>'+tiles
+  +'<polygon points="258,150 360,150 448,384 286,384" fill="#fff3cf" opacity=".30"/>'
+  +'<polygon points="300,150 336,150 398,384 340,384" fill="#fff8e0" opacity=".35"/>'
+  +'<rect width="480" height="520" fill="url(#gVignette)"/>'
   /* 窗户 */
   +'<g><rect x="252" y="34" width="104" height="112" rx="9" fill="#fff8ec" stroke="#241a12" stroke-width="4"/>'
   +'<rect x="262" y="44" width="84" height="92" fill="#aee3f2"/>'
@@ -803,13 +869,14 @@ function kitchenSVG(S,mood){
   /* 右侧小架（盘子位） */
   +'<rect x="384" y="196" width="90" height="11" rx="5" fill="url(#gWood)" stroke="#241a12" stroke-width="3"/>'
   +'<path d="M396 207 l-6 16 M462 207 l6 16" stroke="#8a5a33" stroke-width="5" stroke-linecap="round"/>'
+  +nest(toolSVG("oil"),388,157,40)+nest(toolSVG("salt"),428,161,36)
   /* 师傅 */
   +chef(mood)
   /* 台面 */
-  +'<rect x="0" y="382" width="480" height="298" fill="url(#gWood)"/>'
+  +'<rect x="0" y="382" width="480" height="138" fill="url(#gWood)"/>'
   +'<rect x="0" y="382" width="480" height="13" fill="#8a5a33"/>'
-  +'<path d="M0 430 q120 -8 240 0 q120 8 240 0 M0 486 q120 -8 240 0 q120 8 240 0 M0 546 q120 -8 240 0 q120 8 240 0" stroke="#9c6536" stroke-width="3.4" fill="none" opacity=".65"/>'
-  +'<path d="M60 452 q26 -6 52 0 M330 512 q30 -6 60 0 M120 566 q26 -6 52 0" stroke="#8a5a33" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>'
+  +'<path d="M0 430 q120 -8 240 0 q120 8 240 0 M0 486 q120 -8 240 0 q120 8 240 0" stroke="#9c6536" stroke-width="3.4" fill="none" opacity=".65"/>'
+  +'<path d="M60 452 q26 -6 52 0 M330 512 q30 -6 60 0 M120 500 q26 -6 52 0" stroke="#8a5a33" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>'
   /* 菜板（番茄位） */
   +'<g><ellipse cx="101" cy="430" rx="86" ry="17" fill="#241a12" opacity=".16"/>'
   +'<rect x="18" y="392" width="166" height="40" rx="12" fill="url(#gBoard)" stroke="#241a12" stroke-width="4"/>'
@@ -840,10 +907,6 @@ function kitchenSVG(S,mood){
   +'<circle cx="'+(PAN.x+96)+'" cy="'+(PAN.y+2)+'" r="4" fill="#a89c90"/><circle cx="'+(PAN.x+104)+'" cy="'+(PAN.y-8)+'" r="4" fill="#a89c90"/>'
   +'</g>'
   +'<g id="steamG">'+(steaming?steam(PAN.x,PAN.y-66,S.heat>=3?3:2,S.heat>=3):"")+'</g>'
-  /* 底部托盘（工具调料位） */
-  +'<g><rect x="38" y="496" width="404" height="168" rx="14" fill="#f0c491" stroke="#241a12" stroke-width="3.5" opacity=".94"/>'
-  +'<rect x="48" y="506" width="384" height="148" rx="10" fill="none" stroke="#c98f5f" stroke-width="3" stroke-dasharray="7 6"/>'
-  +'<line x1="56" y1="580" x2="424" y2="580" stroke="#c98f5f" stroke-width="3" stroke-dasharray="7 6"/></g>'
   +'</svg>';
 }
 function finalSceneSVG(S,mood,score){
@@ -866,576 +929,9 @@ function finalSceneSVG(S,mood,score){
   +'</svg>';
 }
 /* ============================================================
-   游戏状态：全自由，无步骤门禁
+   柴师傅选择题模板：换菜只换 DISH 配置，玩法/视觉不动。
+   7 格 · 每格一句话 · 正确位置每局随机且均衡分布
    ============================================================ */
-var HEAT_NAMES=["关火","小火","中火","大火"];
-function freshState(){
-  return {
-    cuts:0, beaten:0, saltEgg:0, waterEgg:0, sugarEgg:0,
-    tomatoLoc:"board", eggLoc:"bowl",
-    oil:0, saltPan:0, sugarPan:0, waterPan:0, scallion:0,
-    heat:0, eggDone:0, tomCook:0, burn:0, oilSmoke:0,
-    stirs:0, stirsAfterMix:0, actions:0,
-    firstIn:null, eggRemovedAt:null, eggRemovedBeforeTomato:false,
-    saltBeforeSugar:null, tomatoSaltedEarly:false,
-    mood:"deadpan", speech:"台面都给你。自由发挥。"
-  };
-}
-var S=freshState();
-var selected=null, tickTimer=null, served=false;
-
-var ITEMS=[
-  {id:"tomato", name:"番茄", x:21, y:59, w:30},
-  {id:"bowl",   name:"鸡蛋碗", x:79, y:59, w:30},
-  {id:"plate",  name:"盘子", x:85, y:23, w:27},
-  {id:"knife",  name:"菜刀", x:20, y:76.5, w:16.5},
-  {id:"whisk",  name:"打蛋器", x:40, y:76.5, w:16.5},
-  {id:"spatula",name:"锅铲", x:60, y:76.5, w:16.5},
-  {id:"oil",    name:"油瓶", x:80, y:76.5, w:16.5},
-  {id:"salt",   name:"盐", x:20, y:90.5, w:16.5},
-  {id:"sugar",  name:"糖", x:40, y:90.5, w:16.5},
-  {id:"water",  name:"一勺水", x:60, y:90.5, w:16.5},
-  {id:"scallion",name:"葱花", x:80, y:90.5, w:16.5}
-];
-var ZONES={
-  pan:{x:56,y:38,rx:31,ry:13},
-  board:{x:21,y:59,rx:17,ry:11},
-  bowl:{x:79,y:59,rx:17,ry:11},
-  plate:{x:85,y:23,rx:16,ry:10}
-};
-function itemSVG(id){
-  if(id==="tomato") return tomatoSVG(S.cuts);
-  if(id==="bowl") return eggBowlSVG(S.beaten,S.saltEgg,S.waterEgg,S.eggLoc!=="bowl");
-  if(id==="plate") return plateSVG(S.eggLoc==="plate",S.tomatoLoc==="plate",S.burn,S.scallion>0);
-  return toolSVG(id);
-}
-function itemHidden(id){
-  return id==="tomato"&&S.tomatoLoc!=="board";
-}
-function stepsHTML(){
-  return '<section class="steps" id="stepsBox">'
-  +'<div class="steps-head"><b>做法</b><span>先看一眼，再自由发挥</span>'
-  +'<button class="steps-toggle" id="stepsToggle" type="button">收起</button></div>'
-  +'<ol>'
-  +'<li><i>1</i><span>番茄切<b>滚刀块</b>；3 蛋＋一撮盐＋<b>1 勺水</b>，打散起泡。</span></li>'
-  +'<li><i>2</i><span>热锅倒油（约 25 毫升），<b>先炒蛋</b>：大火推，<b>七成熟盛出</b>。</span></li>'
-  +'<li><i>3</i><span>下番茄，先放<b>盐</b>逼汁，再加一小勺<b>糖</b>平酸，炒到<b>出沙</b>。</span></li>'
-  +'<li><i>4</i><span>鸡蛋回锅，大火快炒裹汁，撒葱花，<b>立刻出锅</b>。</span></li>'
-  +'</ol></section>';
-}
-function renderPlay(){
-  served=false;
-  var items="";
-  for(var i=0;i<ITEMS.length;i++){
-    var it=ITEMS[i];
-    items+='<div class="item'+(itemHidden(it.id)?" hidden":"")+'" id="item-'+it.id+'" data-id="'+it.id
-      +'" role="button" tabindex="0" aria-label="'+it.name+'，拖动使用" style="left:'+it.x+'%;top:'+it.y+'%;width:'+it.w+'%">'
-      +itemSVG(it.id)+'<span class="tag">'+it.name+'</span></div>';
-  }
-  var rings="";
-  var zoneKeys=["pan","board","bowl","plate"];
-  for(var z=0;z<zoneKeys.length;z++){
-    var zn=ZONES[zoneKeys[z]];
-    var zoneNames={pan:"放到锅里",board:"放到菜板上",bowl:"放到蛋碗里",plate:"放到盘子里"};
-    rings+='<div class="zone-ring" style="left:'+zn.x+'%;top:'+zn.y+'%;width:'+(zn.rx*2)+'%;height:'+(zn.ry*2)+'%"></div>'
-      +'<button class="zone-btn" type="button" data-zone="'+zoneKeys[z]+'" aria-label="'+zoneNames[zoneKeys[z]]+'" style="left:'
-      +zn.x+'%;top:'+zn.y+'%;width:'+(zn.rx*2)+'%;height:'+(zn.ry*2)+'%"></button>';
-  }
-  stage.innerHTML=stepsHTML()
-  +'<div class="panel" id="panel">'
-  +'<div id="sceneWrap">'+kitchenSVG(S,S.mood)+'</div>'
-  +rings
-  +'<div class="bubble" id="bubble">'+S.speech+'</div>'
-  +'<button class="knob" id="knob" type="button" aria-label="灶台火力开关" style="left:56%;top:51.6%">'
-  +'<i id="knobMark" style="transform:rotate(-60deg)"></i><span class="knob-tag" id="knobTag">火力 · 关</span></button>'
-  +items
-  +'<div id="dragHand">'+gripHandSVG()+'</div>'
-  +'</div>'
-  +'<p class="status" id="status"></p>'
-  +'<p class="hint">拖动食材、调料、用具自由做：刀划番茄切块，打蛋器在碗里搅，锅铲在锅里推、拖到盘子盛出。点一下拿起、再点目标也行。</p>'
-  +'<div class="tool-strip"><span class="ts-label">师傅同款</span>'
-  +'<button class="tool-chip" type="button" data-tool="多功能切菜器">'+toolSVG("knife")+'切菜器<em>›</em></button>'
-  +'<button class="tool-chip" type="button" data-tool="硅胶锅铲">'+toolSVG("spatula")+'硅胶锅铲<em>›</em></button>'
-  +'<button class="tool-chip" type="button" data-tool="旋转调料架">'+toolSVG("salt")+'调料架<em>›</em></button></div>'
-  +'<div class="btn-row">'
-  +'<button class="big-btn heat" id="heatBtn" type="button">火力 <b id="heatName">关</b></button>'
-  +'<button class="big-btn" id="serveBtn" type="button">出锅 · 请师傅评价</button>'
-  +'<button class="big-btn ghost" id="againBtn" type="button">重来</button>'
-  +'</div>';
-  document.getElementById("stepsToggle").addEventListener("click",function(){
-    var box=document.getElementById("stepsBox");
-    box.classList.toggle("closed");
-    this.textContent=box.classList.contains("closed")?"展开做法":"收起";
-  });
-  document.getElementById("knob").addEventListener("click",cycleHeat);
-  document.getElementById("heatBtn").addEventListener("click",cycleHeat);
-  document.getElementById("againBtn").addEventListener("click",resetGame);
-  document.getElementById("serveBtn").addEventListener("click",serve);
-  var chips=stage.querySelectorAll(".tool-chip");
-  for(var c=0;c<chips.length;c++){
-    chips[c].addEventListener("click",function(){
-      toast(this.getAttribute("data-tool")+" · 橱窗位预留");
-    });
-  }
-  var zoneBtns=stage.querySelectorAll(".zone-btn");
-  for(var b=0;b<zoneBtns.length;b++){
-    zoneBtns[b].addEventListener("click",function(){
-      if(selected){applyItem(selected,this.getAttribute("data-zone")); clearSelection();}
-    });
-  }
-  var els=stage.querySelectorAll(".item");
-  for(var e=0;e<els.length;e++) attachDrag(els[e]);
-  updateDynamic();
-  startTick();
-}
-function say(text,mood){
-  S.speech=text;
-  if(mood) S.mood=mood;
-  var bubble=document.getElementById("bubble");
-  if(bubble){
-    bubble.textContent=text;
-    bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop");
-  }
-  var wrap=document.getElementById("sceneWrap");
-  if(wrap&&mood) wrap.innerHTML=kitchenSVG(S,S.mood);
-}
-function sfx(text,x,y,cls){
-  var panel=document.getElementById("panel");
-  if(!panel) return;
-  var el=document.createElement("div");
-  el.className="sfx"+(cls?" "+cls:"");
-  el.textContent=text;
-  el.style.left=x+"%"; el.style.top=y+"%";
-  panel.appendChild(el);
-  setTimeout(function(){el.remove();},720);
-}
-function statusText(){
-  var parts=[];
-  var panBits=[];
-  if(S.oil>0) panBits.push("油"+S.oil+"毫升");
-  if(S.eggLoc==="pan") panBits.push(S.eggDone<18?"蛋液":(S.eggDone<55?"蛋半熟":(S.eggDone<=95?"蛋快好了":"蛋老了")));
-  if(S.tomatoLoc==="pan") panBits.push(S.tomCook<35?"番茄块":(S.tomCook<75?"番茄出汁":"番茄出沙"));
-  if(S.saltPan) panBits.push("盐×"+S.saltPan);
-  if(S.sugarPan) panBits.push("糖×"+S.sugarPan);
-  parts.push("锅里："+(panBits.length?panBits.join("、"):"空锅"));
-  if(S.eggLoc==="plate"||S.tomatoLoc==="plate") parts.push("盘里盛着东西");
-  if(S.burn>35) parts.push('<span class="hot">有糊味！</span>');
-  else if(S.heat>0&&(S.eggLoc==="pan"||S.tomatoLoc==="pan")) parts.push("滋滋响");
-  return parts.join('<span class="dot-sep">·</span>');
-}
-function updateDynamic(){
-  var pc=document.getElementById("panContents");
-  if(pc) pc.innerHTML=panContentsSVG(S);
-  var fl=document.getElementById("flameG");
-  if(fl) fl.innerHTML=flameSVG(S.heat);
-  var st=document.getElementById("steamG");
-  if(st){
-    var steaming=S.heat>0&&(S.eggLoc==="pan"||S.tomatoLoc==="pan");
-    st.innerHTML=steaming?steam(PAN.x,PAN.y-66,S.heat>=3?3:2,S.heat>=3):"";
-  }
-  for(var i=0;i<ITEMS.length;i++){
-    var el=document.getElementById("item-"+ITEMS[i].id);
-    if(!el) continue;
-    if(ITEMS[i].id==="tomato"||ITEMS[i].id==="bowl"||ITEMS[i].id==="plate"){
-      el.innerHTML=itemSVG(ITEMS[i].id)+'<span class="tag">'+ITEMS[i].name+'</span>';
-    }
-    el.classList.toggle("hidden",itemHidden(ITEMS[i].id));
-  }
-  var status=document.getElementById("status");
-  if(status) status.innerHTML=statusText();
-  var hn=document.getElementById("heatName");
-  if(hn) hn.textContent=["关","小","中","大"][S.heat];
-  var kt=document.getElementById("knobTag");
-  if(kt) kt.textContent="火力 · "+["关","小","中","大"][S.heat];
-  var km=document.getElementById("knobMark");
-  if(km) km.style.transform="rotate("+[-60,-20,20,60][S.heat]+"deg)";
-}
-function cycleHeat(){
-  if(served) return;
-  S.heat=(S.heat+1)%4;
-  S.actions++;
-  if(S.heat===0) say(pick(["关火了。","火停了。"]),"deadpan");
-  else if(S.heat===3) say(pick(["大火！","火苗窜起来了。"]),"shock");
-  else say(HEAT_NAMES[S.heat]+"。","deadpan");
-  beep(S.heat?520+S.heat*120:300,.1,"triangle",.08);
-  if(S.heat>0&&(S.eggLoc==="pan"||S.tomatoLoc==="pan")) noiseBurst(.5,.1,3400);
-  updateDynamic();
-}
-/* ---------- 烹饪模拟 ---------- */
-function startTick(){
-  clearInterval(tickTimer);
-  tickTimer=setInterval(function(){
-    if(served||S.heat===0) return;
-    var eggIn=S.eggLoc==="pan", tomIn=S.tomatoLoc==="pan";
-    if(!eggIn&&!tomIn){
-      if(S.oil>0&&S.heat===3){
-        S.oilSmoke+=6;
-        if(S.oilSmoke>40&&S.oilSmoke<=46) say("油冒烟了！","shock");
-        updateDynamic();
-      }
-      return;
-    }
-    if(eggIn) S.eggDone+= [0,1.1,2.0,3.0][S.heat]*(S.oil>0?1:0.8);
-    if(tomIn) S.tomCook+= [0,1.0,1.8,2.6][S.heat]+(S.saltPan>0?0.5:0)+(S.waterPan>0?0.3:0);
-    var burning=false;
-    if(eggIn&&S.eggDone>104) burning=true;
-    if(tomIn&&S.tomCook>128) burning=true;
-    if(S.oil===0&&S.heat===3&&(eggIn||tomIn)) burning=true;
-    if(burning){
-      var before=S.burn;
-      S.burn=clamp(S.burn+2.6,0,100);
-      if(before<=35&&S.burn>35){say("糊味！糊味！","angry"); sfx("糊啦",56,24,"red");}
-    }
-    updateDynamic();
-  },400);
-}
-/* ============================================================
-   自由操作：任何东西拖到任何地方，系统只记录、不拦截
-   ============================================================ */
-function doCut(){
-  if(S.tomatoLoc!=="board") return;
-  S.cuts=Math.min(10,S.cuts+1); S.actions++;
-  sfx("咔嚓",21,47,"teal"); beep(190,.07,"square",.07); noiseBurst(.08,.06,1800);
-  if(S.cuts===1) say("下刀了。","deadpan");
-  else if(S.cuts===4) say("嚯。","proud");
-  else if(S.cuts>=8) say("……切丁了？","shock");
-  else say(pick(["咔。","继续。","嗯。"]),"deadpan");
-  updateDynamic();
-}
-function doBeat(amount){
-  if(S.eggLoc!=="bowl") return;
-  var before=S.beaten;
-  S.beaten=clamp(S.beaten+amount,0,100); S.actions++;
-  if(before<80&&S.beaten>=80){say("起泡了。","proud"); sfx("哗啦",79,47,"teal");}
-  else if(S.beaten<100&&Math.random()<.4) say(pick(["搅。","使劲。","哗啦哗啦。"]),"deadpan");
-  noiseBurst(.12,.05,2600);
-  updateDynamic();
-}
-function doStir(){
-  var eggIn=S.eggLoc==="pan", tomIn=S.tomatoLoc==="pan";
-  if(!eggIn&&!tomIn) return;
-  S.stirs++; S.actions++;
-  if(eggIn&&tomIn) S.stirsAfterMix++;
-  if(S.burn>0) S.burn=clamp(S.burn-1.2,0,100);
-  if(tomIn) S.tomCook+=0.8;
-  sfx(pick(["哐","颠","翻"]),56,24,"");
-  noiseBurst(.15,.07,3000);
-  if(Math.random()<.35) say(pick(["颠起来。","手腕子不错。","哐哐的。"]),"deadpan");
-  var panG=document.getElementById("panG");
-  if(panG){
-    panG.style.transition="transform .18s ease";
-    panG.style.transform="translateY(-7px) rotate(-1.2deg)";
-    setTimeout(function(){panG.style.transform="";},190);
-  }
-  updateDynamic();
-}
-function scoopToPlate(){
-  var eggIn=S.eggLoc==="pan", tomIn=S.tomatoLoc==="pan";
-  if(!eggIn&&!tomIn){say("锅是空的，盛空气？","deadpan"); return;}
-  if(eggIn){
-    S.eggLoc="plate";
-    if(S.eggRemovedAt===null){
-      S.eggRemovedAt=Math.round(S.eggDone);
-      if(S.tomatoLoc!=="pan") S.eggRemovedBeforeTomato=true;
-    }
-  }
-  if(tomIn) S.tomatoLoc="plate";
-  S.actions++;
-  sfx("盛出",72,27,"teal"); beep(660,.12,"triangle",.09);
-  say(eggIn&&!tomIn?pick(["盛出来了。","嗯，知道盛。"]):"全盛出来了。","proud");
-  updateDynamic();
-}
-function applyItem(id,zone){
-  if(served) return;
-  S.actions++;
-  if(id==="knife"){
-    if(zone==="board") doCut();
-    else say("刀往哪儿比划呢？","deadpan");
-  }else if(id==="whisk"){
-    if(zone==="bowl") doBeat(22);
-    else say("打蛋器打空气？","deadpan");
-  }else if(id==="spatula"){
-    if(zone==="pan") doStir();
-    else if(zone==="plate") scoopToPlate();
-    else say("铲子闲逛呢？","deadpan");
-  }else if(id==="oil"){
-    if(zone==="pan"){
-      S.oil+=8;
-      sfx("滋啦",56,24,"red"); noiseBurst(.45,.13,3600);
-      if(S.oil===8) say("倒油了。","deadpan");
-      else if(S.oil===24) say("这量……","proud");
-      else if(S.oil>=40) say("油不要钱？","shock");
-      else say(pick(["又倒。","滋——"]),"deadpan");
-    }else if(zone==="bowl"){say("油倒蛋碗里？","shock");}
-    else say("油往哪儿倒？","deadpan");
-  }else if(id==="salt"){
-    if(zone==="bowl"){
-      S.saltEgg++;
-      sfx("簌簌",79,47,"teal");
-      say(S.saltEgg===1?"蛋里放盐。":"还放？","deadpan");
-    }else if(zone==="pan"){
-      S.saltPan++;
-      if(S.saltBeforeSugar===null) S.saltBeforeSugar=S.sugarPan===0;
-      if(S.tomatoLoc==="pan"&&S.tomCook<45) S.tomatoSaltedEarly=true;
-      sfx("簌簌",56,24,"teal");
-      say(S.saltPan>=3?"齁死谁？":"盐下锅。","deadpan");
-    }else say("盐撒哪儿呢？","deadpan");
-    beep(1200,.06,"sine",.05);
-  }else if(id==="sugar"){
-    if(zone==="pan"){
-      S.sugarPan++;
-      if(S.saltBeforeSugar===null) S.saltBeforeSugar=false;
-      sfx("簌簌",56,24,"");
-      say(S.sugarPan>=2?"甜品啊？":"糖下锅。","deadpan");
-    }else if(zone==="bowl"){S.sugarEgg++; say("蛋里放糖？！","shock");}
-    else say("糖撒哪儿呢？","deadpan");
-    beep(1000,.06,"sine",.05);
-  }else if(id==="water"){
-    if(zone==="bowl"){
-      S.waterEgg++;
-      sfx("哗",79,47,"teal"); noiseBurst(.2,.08,2200);
-      say(S.waterEgg===1?"一勺水。":(S.waterEgg>=3?"蛋花汤？":"又一勺。"),S.waterEgg>=3?"shock":"deadpan");
-    }else if(zone==="pan"){
-      S.waterPan++;
-      sfx("滋——",56,24,"red"); noiseBurst(.5,.14,3800);
-      say("锅里加水。","deadpan");
-    }else say("水泼哪儿呢？","deadpan");
-  }else if(id==="scallion"){
-    if(zone==="pan"||zone==="plate"){
-      S.scallion++;
-      sfx("撒",zone==="pan"?56:85,zone==="pan"?24:14,"teal");
-      say("葱花。","proud");
-    }else say("葱花撒台面？","deadpan");
-  }else if(id==="tomato"){
-    if(zone==="pan"&&S.tomatoLoc==="board"){
-      S.tomatoLoc="pan";
-      if(!S.firstIn) S.firstIn="tomato";
-      sfx("哐当",56,24,"red"); noiseBurst(.35,.12,3000);
-      if(S.cuts===0) say("整个扔进去？！","shock");
-      else if(S.firstIn==="tomato"&&S.eggLoc==="bowl") say("番茄先下。……行。","deadpan");
-      else say("番茄下锅。","deadpan");
-    }else if(zone!=="board") say("番茄往哪儿搬？","deadpan");
-  }else if(id==="bowl"){
-    if(zone==="pan"&&S.eggLoc==="bowl"){
-      S.eggLoc="pan";
-      if(!S.firstIn) S.firstIn="egg";
-      sfx("滋啦啦",56,24,"red"); noiseBurst(.6,.15,3600);
-      if(S.beaten<35) say("蛋黄还整着呢？","shock");
-      else if(S.oil===0) say("干锅下蛋？！","shock");
-      else if(S.heat===0) say("凉锅下蛋。","deadpan");
-      else say("蛋下锅！","proud");
-    }else if(zone!=="bowl") say("蛋碗往哪儿端？","deadpan");
-  }else if(id==="plate"){
-    if(zone==="pan"&&(S.eggLoc==="plate"||S.tomatoLoc==="plate")){
-      if(S.eggLoc==="plate") S.eggLoc="pan";
-      if(S.tomatoLoc==="plate") S.tomatoLoc="pan";
-      sfx("回锅",56,24,""); noiseBurst(.4,.12,3400);
-      say("回锅了。","proud");
-    }else if(zone!=="plate") say("空盘子端哪儿去？","deadpan");
-  }
-  updateDynamic();
-}
-/* ---------- 拖拽 ---------- */
-function zoneAt(x,y){
-  var keys=["plate","pan","board","bowl"];
-  for(var i=0;i<keys.length;i++){
-    var z=ZONES[keys[i]];
-    var dx=(x-z.x)/z.rx, dy=(y-z.y)/z.ry;
-    if(dx*dx+dy*dy<=1) return keys[i];
-  }
-  return null;
-}
-function clearSelection(){
-  selected=null;
-  var panel=document.getElementById("panel");
-  if(panel) panel.classList.remove("selecting");
-  var els=stage.querySelectorAll(".item.selected");
-  for(var i=0;i<els.length;i++) els[i].classList.remove("selected");
-}
-function selectItem(id,el){
-  clearSelection();
-  selected=id;
-  el.classList.add("selected");
-  var panel=document.getElementById("panel");
-  if(panel) panel.classList.add("selecting");
-  var names={knife:"菜刀",whisk:"打蛋器",spatula:"锅铲",oil:"油瓶",salt:"盐",sugar:"糖",water:"一勺水",scallion:"葱花",tomato:"番茄",bowl:"鸡蛋碗",plate:"盘子"};
-  toast("拿起了"+names[id]+"，点要放的地方");
-}
-function attachDrag(el){
-  var id=el.getAttribute("data-id");
-  var home=null;
-  for(var i=0;i<ITEMS.length;i++) if(ITEMS[i].id===id) home=ITEMS[i];
-  var drag=null;
-  el.addEventListener("pointerdown",function(ev){
-    if(served) return;
-    /* 已拿起别的东西，点食材容器 = 放到那里 */
-    if(selected&&selected!==id&&(id==="bowl"||id==="tomato"||id==="plate")){
-      var zone=id==="tomato"?"board":id;
-      applyItem(selected,zone);
-      clearSelection();
-      ev.preventDefault();
-      return;
-    }
-    ev.preventDefault();
-    el.setPointerCapture(ev.pointerId);
-    var panel=document.getElementById("panel");
-    var rect=panel.getBoundingClientRect();
-    drag={startX:ev.clientX,startY:ev.clientY,moved:0,travel:0,lastX:ev.clientX,lastY:ev.clientY,rect:rect};
-    el.classList.remove("returning");
-    el.classList.add("dragging");
-    panel.classList.add("dragging-on");
-    var hand=document.getElementById("dragHand");
-    hand.style.display="block";
-    moveTo(ev);
-  });
-  function moveTo(ev){
-    var rect=drag.rect;
-    var x=clamp((ev.clientX-rect.left)/rect.width*100,4,96);
-    var y=clamp((ev.clientY-rect.top)/rect.height*100,4,96);
-    el.style.left=x+"%"; el.style.top=y+"%";
-    var hand=document.getElementById("dragHand");
-    hand.style.left=x+"%"; hand.style.top=y+"%";
-    drag.x=x; drag.y=y;
-  }
-  el.addEventListener("pointermove",function(ev){
-    if(!drag) return;
-    var dx=ev.clientX-drag.lastX, dy=ev.clientY-drag.lastY;
-    drag.moved+=Math.abs(dx)+Math.abs(dy);
-    drag.lastX=ev.clientX; drag.lastY=ev.clientY;
-    moveTo(ev);
-    /* 工具在目标区里划动 = 连续动作 */
-    var zone=zoneAt(drag.x,drag.y);
-    if(id==="knife"&&zone==="board"){
-      drag.travel+=Math.abs(dx);
-      if(drag.travel>46){drag.travel=0; doCut();}
-    }else if(id==="whisk"&&zone==="bowl"){
-      drag.travel+=Math.abs(dx)+Math.abs(dy)*.6;
-      if(drag.travel>52){drag.travel=0; doBeat(11);}
-    }else if(id==="spatula"&&zone==="pan"){
-      drag.travel+=Math.abs(dx)+Math.abs(dy)*.6;
-      if(drag.travel>64){drag.travel=0; doStir();}
-    }
-  });
-  function endDrag(ev,cancelled){
-    if(!drag) return;
-    var panel=document.getElementById("panel");
-    var wasTap=drag.moved<9;
-    var zone=zoneAt(drag.x,drag.y);
-    drag=null;
-    el.classList.remove("dragging");
-    panel.classList.remove("dragging-on");
-    document.getElementById("dragHand").style.display="none";
-    el.classList.add("returning");
-    el.style.left=home.x+"%"; el.style.top=home.y+"%";
-    if(cancelled) return;
-    if(wasTap){
-      if(selected===id) clearSelection();
-      else selectItem(id,el);
-      return;
-    }
-    clearSelection();
-    if(zone) applyItem(id,zone);
-  }
-  el.addEventListener("pointerup",function(ev){endDrag(ev,false);});
-  el.addEventListener("pointercancel",function(ev){endDrag(ev,true);});
-  el.addEventListener("keydown",function(ev){
-    if(ev.key==="Enter"||ev.key===" "){
-      ev.preventDefault();
-      if(selected&&selected!==id&&(id==="bowl"||id==="tomato"||id==="plate")){
-        applyItem(selected,id==="tomato"?"board":id); clearSelection();
-      }else if(selected===id) clearSelection();
-      else selectItem(id,el);
-    }
-  });
-}
-function resetGame(){
-  S=freshState();
-  selected=null;
-  renderPlay();
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-/* ============================================================
-   出锅评价：统一算账 + 指导
-   ============================================================ */
-function judge(){
-  var rows=[], score=0;
-  function row(pts,max,kind,label,text){
-    score+=pts;
-    rows.push({kind:kind,label:label,text:text});
-  }
-  /* 切工 10 */
-  if(S.tomatoLoc==="board") row(0,10,"no","切工","番茄没下锅。切滚刀块。");
-  else if(S.cuts>=3&&S.cuts<=5) row(10,10,"ok","切工","滚刀块，大小正好。");
-  else if(S.cuts===2||S.cuts===6) row(7,10,"mid","切工","块差点意思，3–5 刀最匀。");
-  else if(S.cuts===0) row(0,10,"no","切工","整个下锅？切滚刀块。");
-  else if(S.cuts>=8) row(2,10,"no","切工","切成丁了，下锅化泥。");
-  else row(4,10,"mid","切工","块太大了，受热不匀。");
-  /* 蛋液 15 */
-  var eggPts=0, eggNotes=[];
-  if(S.beaten>=80) eggPts+=7; else if(S.beaten>=50){eggPts+=5; eggNotes.push("再搅到起泡");}
-  else if(S.beaten>=25){eggPts+=2; eggNotes.push("没打散");}
-  else eggNotes.push("蛋没打散");
-  if(S.saltEgg===1) eggPts+=4; else if(S.saltEgg>1){eggPts+=2; eggNotes.push("蛋里盐多了");}
-  else eggNotes.push("蛋里没放盐");
-  if(S.waterEgg===1) eggPts+=4; else if(S.waterEgg===2){eggPts+=2; eggNotes.push("水稍多");}
-  else if(S.waterEgg>=3) eggNotes.push("水成蛋花汤");
-  else{eggPts+=1; eggNotes.push("缺一勺水");}
-  if(S.sugarEgg>0){eggPts=Math.max(0,eggPts-3); eggNotes.push("蛋里放糖？");}
-  row(eggPts,15,eggPts>=13?"ok":(eggPts>=8?"mid":"no"),"蛋液",
-    eggNotes.length?eggNotes.join("；")+"。":"盐、水、起泡，齐了。");
-  /* 油量 10 */
-  if(S.oil>=16&&S.oil<=32) row(10,10,"ok","油量",S.oil+" 毫升，正好。");
-  else if(S.oil===8||S.oil===40) row(6,10,"mid","油量",S.oil+" 毫升，约 25 最稳。");
-  else if(S.oil===0) row(0,10,"no","油量","没放油，粘锅没跑。");
-  else row(3,10,"no","油量",S.oil+" 毫升，炒蛋变炸蛋。");
-  /* 顺序 15 */
-  if(S.eggLoc==="bowl") row(0,15,"no","顺序","蛋没下锅。");
-  else if(S.firstIn==="egg"&&S.eggRemovedBeforeTomato) row(15,15,"ok","顺序","蛋先炒、盛出，再炒番茄。对。");
-  else if(S.firstIn==="egg"&&S.eggRemovedAt!==null) row(10,15,"mid","顺序","蛋先下，但盛晚了。");
-  else if(S.firstIn==="egg") row(7,15,"mid","顺序","蛋没盛出，陪番茄熬老了。");
-  else if(S.firstIn==="tomato") row(4,15,"no","顺序","番茄先下，蛋碎成末。蛋要先炒。");
-  else row(0,15,"no","顺序","啥也没下锅。");
-  /* 蛋熟度 15 */
-  if(S.eggLoc==="bowl") row(0,15,"no","蛋熟度","生蛋端上来了？");
-  else if(S.eggDone>=72&&S.eggDone<=94) row(15,15,"ok","蛋熟度","嫩，火候拿捏住了。");
-  else if(S.eggDone>=60&&S.eggDone<72) row(10,15,"mid","蛋熟度","偏生一点，七成熟盛出。");
-  else if(S.eggDone>94&&S.eggDone<=104) row(10,15,"mid","蛋熟度","稍老，回锅要快。");
-  else if(S.eggDone>104) row(4,15,"no","蛋熟度","炒老了，橡皮口感。");
-  else row(3,15,"no","蛋熟度","没熟，腥。");
-  /* 番茄出沙 15 */
-  if(S.tomatoLoc==="board") row(0,15,"no","番茄","番茄还在菜板上。");
-  else if(S.tomCook>=68&&S.tomCook<=108) row(15,15,"ok","番茄","出沙了，汁浓。");
-  else if(S.tomCook>=48&&S.tomCook<68) row(10,15,"mid","番茄","汁没出透，再炒一会儿。");
-  else if(S.tomCook>108&&S.tomCook<=128) row(10,15,"mid","番茄","炒过头，块要化了。");
-  else if(S.tomCook>128) row(4,15,"no","番茄","化成酱了，没块了。");
-  else row(4,15,"no","番茄","还是生的，酸水一包。");
-  /* 调味 10 */
-  var seaPts=0, seaNotes=[];
-  if(S.saltPan>=1&&S.saltPan<=2) seaPts+=4;
-  else if(S.saltPan>2){seaPts+=1; seaNotes.push("盐齁了");}
-  else if(S.saltEgg>0){seaPts+=2; seaNotes.push("番茄没盐逼汁");}
-  else seaNotes.push("没放盐");
-  if(S.sugarPan===1) seaPts+=3;
-  else if(S.sugarPan>1){seaPts+=1; seaNotes.push("糖多了");}
-  else{seaPts+=1; seaNotes.push("缺一勺糖平酸");}
-  if(S.saltBeforeSugar===true) seaPts+=3;
-  else if(S.saltBeforeSugar===false) seaNotes.push("糖先下，汁逼不出");
-  else if(S.saltPan>0||S.sugarPan>0) seaPts+=1;
-  row(seaPts,10,seaPts>=9?"ok":(seaPts>=5?"mid":"no"),"调味",
-    seaNotes.length?seaNotes.join("；")+"。":"盐逼汁、糖平酸，顺序对。");
-  /* 收尾 10 */
-  var finPts=0, finNotes=[];
-  if(S.stirsAfterMix>=3) finPts+=4;
-  else if(S.stirsAfterMix>=1){finPts+=2; finNotes.push("回锅多颠两下裹汁");}
-  else if(S.eggLoc!=="bowl"&&S.tomatoLoc!=="board") finNotes.push("没回锅裹汁");
-  if(S.scallion>0) finPts+=3; else finNotes.push("忘撒葱花");
-  if(S.burn<10) finPts+=3;
-  else if(S.burn<35){finPts+=1; finNotes.push("有点糊底");}
-  else finNotes.push("糊了，火别贪大");
-  row(finPts,10,finPts>=9?"ok":(finPts>=5?"mid":"no"),"收尾",
-    finNotes.length?finNotes.join("；")+"。":"裹汁、葱花、没糊。漂亮。");
-  return {score:clamp(Math.round(score),0,100), rows:rows};
-}
 var RECIPE_TEXT=[
 "柴师傅的厨房 · 番茄炒蛋（2 人份）","","【食材】",
 "番茄 2 个（约 350 克）、鸡蛋 3 个、葱花少许",
@@ -1447,40 +943,216 @@ var RECIPE_TEXT=[
 "4. 鸡蛋回锅，大火快炒 20–30 秒裹满番茄汁，尝味补盐，撒葱花立刻出锅。","",
 "【口诀】蛋先炒、七成熟；盐先下、糖平衡；回锅快炒，裹汁出锅。"
 ].join("\n");
-function serve(){
-  if(served) return;
-  if(S.actions===0){toast("先动手做两下，再出锅"); return;}
-  served=true;
-  clearInterval(tickTimer);
-  clearSelection();
-  var result=judge(), score=result.score;
-  var grade, mood, speech, cardCls;
-  if(score>=90){grade="柴师傅点头了"; mood="happy"; speech="……可以。出师一半。"; cardCls="";}
-  else if(score>=80){grade="大排档水平"; mood="proud"; speech="不错。能卖钱了。"; cardCls="";}
-  else if(score>=65){grade="家常能吃"; mood="proud"; speech="能吃。细节看下面。"; cardCls="silver";}
-  else if(score>=50){grade="凑合下饭"; mood="deadpan"; speech="凑合。毛病不少。"; cardCls="bronze";}
-  else if(score>=32){grade="灾难现场"; mood="shock"; speech="这是……啥？"; cardCls="bad";}
-  else{grade="厨房事故"; mood="angry"; speech="出去。别进我厨房。"; cardCls="bad";}
-  S.mood=mood; S.speech=speech;
-  var rowsHtml="";
-  for(var i=0;i<result.rows.length;i++){
-    var r=result.rows[i];
-    rowsHtml+='<li><i class="'+r.kind+'">'+(r.kind==="ok"?"✓":(r.kind==="mid"?"△":"✕"))
-      +'</i><b>'+r.label+'</b><span>'+r.text+'</span></li>';
+
+var DISH={
+  name:"番茄炒蛋",
+  steps:[
+    {caption:"第1格 · 切番茄", chef:"番茄先收拾。", mood:"deadpan", q:"番茄怎么切？",
+     scene:{heat:0,oil:0,eggLoc:"bowl",tomatoLoc:"board",eggDone:0,tomCook:0,burn:0,scallion:0},
+     props:[["tomato0",34,296,134],["eggRaw",318,318,126],["knife",196,438,96]],
+     options:[
+       {t:"滚刀块，块块带瓤", icon:"tomatoCut", ok:true, praise:"对。记住。", tip:"滚刀块受热面大，出汁快又不烂。"},
+       {t:"切成薄片", icon:"knife", reason:"薄片一下锅就烂成水，口感没了。"},
+       {t:"整颗直接下锅", icon:"tomato0", reason:"整颗焖不透，皮还塞牙。"}]},
+    {caption:"第2格 · 调蛋液", chef:"蛋别直接下锅。", mood:"deadpan", q:"蛋液怎么调？",
+     scene:{heat:0,oil:0,eggLoc:"bowl",tomatoLoc:"board",eggDone:0,tomCook:0,burn:0,scallion:0},
+     props:[["tomatoCut",30,302,142],["eggBeaten",318,318,126],["whisk",206,432,92],["salt",330,436,76]],
+     options:[
+       {t:"加一勺水一撮盐，打到起泡", icon:"whisk", ok:true, praise:"嗯，像样了。", tip:"水让蛋更嫩，盐提前入味。"},
+       {t:"加半碗水，越多越嫩", icon:"water", reason:"水太多，炒出来稀汤寡水。"},
+       {t:"不打散，直接倒", icon:"eggRaw", reason:"蛋黄蛋白各过各的，腥还不匀。"}]},
+    {caption:"第3格 · 先炒谁", chef:"顺序错，全盘错。", mood:"proud", q:"热锅下油，先炒谁？",
+     scene:{heat:3,oil:18,eggLoc:"bowl",tomatoLoc:"board",eggDone:0,tomCook:0,burn:0,scallion:0,oilSmoke:0},
+     props:[["tomatoCut",30,302,142],["eggBeaten",318,318,126],["oil",212,430,84],["spatula",322,432,90]],
+     options:[
+       {t:"先炒蛋，盛出备用", icon:"eggBeaten", ok:true, praise:"对路。", tip:"蛋先定型，才不会被番茄汁泡老。"},
+       {t:"先炒番茄，再下蛋", icon:"tomatoCut", reason:"蛋吸满番茄水，又老又碎。"},
+       {t:"蛋和番茄一起下锅", icon:"spatula", reason:"一个要快一个要慢，必翻车。"}]},
+    {caption:"第4格 · 蛋的火候", chef:"盯着蛋，别走神。", mood:"deadpan", q:"蛋炒到啥样盛出？",
+     scene:{heat:3,oil:18,eggLoc:"pan",tomatoLoc:"board",eggDone:70,tomCook:0,burn:0,scallion:0},
+     props:[["tomatoCut",30,302,142],["plateEmpty",322,330,122],["spatula",216,432,92]],
+     options:[
+       {t:"七成熟，中间还微湿", icon:"spatula", ok:true, praise:"手稳。", tip:"余温会焖熟，回锅正好嫩。"},
+       {t:"炒到金黄焦边", icon:"oil", reason:"已经老了，回锅更柴。"},
+       {t:"还没凝固就盛出", icon:"eggRaw", reason:"稀蛋液回锅，成一锅糊。"}]},
+    {caption:"第5格 · 盐和糖", chef:"番茄下锅了。", mood:"proud", q:"盐和糖怎么放？",
+     scene:{heat:2,oil:8,eggLoc:"plate",tomatoLoc:"pan",eggDone:70,tomCook:35,burn:0,scallion:0},
+     props:[["plateEgg",322,330,122],["salt",196,434,80],["sugar",292,434,80],["spatula",388,434,84]],
+     options:[
+       {t:"先盐出汁，再糖平酸", icon:"salt", ok:true, praise:"懂行。", tip:"盐逼出番茄汁，糖只平衡酸味。"},
+       {t:"只放糖，不放盐", icon:"sugar", reason:"甜腻没底味，汁也出不来。"},
+       {t:"出锅前才放盐", icon:"salt", reason:"番茄不出汁，炒半天还是干的。"}]},
+    {caption:"第6格 · 等汁", chef:"等汁，别急。", mood:"deadpan", q:"啥时候让蛋回锅？",
+     scene:{heat:2,oil:8,eggLoc:"plate",tomatoLoc:"pan",eggDone:70,tomCook:92,burn:0,scallion:0},
+     props:[["plateEgg",322,330,122],["spatula",216,432,92],["scallion",330,436,88]],
+     options:[
+       {t:"番茄出沙、汁变浓时", icon:"tomatoCut", ok:true, praise:"时机对了。", tip:"浓汁才能裹住蛋，味道才合体。"},
+       {t:"番茄刚下锅就回锅", icon:"eggBeaten", reason:"蛋泡在生番茄水里，又腥又老。"},
+       {t:"番茄炒干贴锅再回", icon:"oil", reason:"汁没了，只剩糊味。"}]},
+    {caption:"第7格 · 收尾", chef:"最后一下，手快。", mood:"proud", q:"回锅后怎么收尾？",
+     scene:{heat:3,oil:8,eggLoc:"pan",tomatoLoc:"pan",eggDone:85,tomCook:95,burn:0,scallion:0},
+     props:[["plateEmpty",322,330,122],["scallion",200,434,92],["spatula",322,432,90]],
+     options:[
+       {t:"大火快炒半分钟，撒葱花出锅", icon:"scallion", ok:true, praise:"出锅！", tip:"快炒裹汁，葱花靠余温出香。"},
+       {t:"小火慢炖五分钟", icon:"oil", reason:"蛋越炖越老，汁也收干了。"},
+       {t:"先撒葱花，再炒三分钟", icon:"scallion", reason:"葱花炒黑，香味全跑了。"}]}
+  ]
+};
+
+function propSVG(kind){
+  switch(kind){
+    case "tomato0": return tomatoSVG(0);
+    case "tomatoCut": return tomatoSVG(3);
+    case "eggRaw": return eggBowlSVG(0,0,0,false);
+    case "eggBeaten": return eggBowlSVG(80,1,1,false);
+    case "plateEmpty": return plateSVG(false,false,0,false);
+    case "plateEgg": return plateSVG(true,false,0,false);
+    default: return toolSVG(kind);
   }
-  stage.innerHTML=stepsHTML()
-  +'<div class="panel" id="panel"><div id="sceneWrap">'+finalSceneSVG(S,mood,score)+'</div>'
-  +'<div class="caption">出锅 · 算账</div>'
+}
+function nest(svg,x,y,w){
+  var vb=/viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg);
+  var h=vb?Math.round(w*parseFloat(vb[2])/parseFloat(vb[1])):w;
+  return svg.replace("<svg ",'<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" ');
+}
+function sceneWithProps(step,mood,sceneOverride){
+  var S=sceneOverride||step.scene;
+  var html=kitchenSVG(S,mood);
+  var props="";
+  for(var i=0;i<step.props.length;i++){
+    var p=step.props[i];
+    var svg=propSVG(p[0]);
+    var vb=/viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg);
+    var ph=vb?p[3]*parseFloat(vb[2])/parseFloat(vb[1]):p[3];
+    props+='<ellipse cx="'+(p[1]+p[3]/2)+'" cy="'+(p[2]+ph-3)+'" rx="'+(p[3]*.4)+'" ry="7" fill="#241a12" opacity=".20"/>'
+      +nest(svg,p[1],p[2],p[3]);
+  }
+  return html.replace(/<\/svg>$/,props+"</svg>");
+}
+
+/* ---------- 局状态 ---------- */
+var stepIdx=0, fails=0, locked=false, correctPos=[], startAt=0, timerInt=null, elapsed=0;
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+function assignPositions(){
+  /* 正确位置均衡随机：每局 0/1/2 都出现，绝不全在第一个 */
+  var base=[0,1,2,0,1,2,Math.floor(Math.random()*3)];
+  correctPos=shuffle(base.slice(0,DISH.steps.length));
+}
+function fmtTime(s){return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
+function startTimer(){
+  clearInterval(timerInt); startAt=Date.now(); elapsed=0;
+  timerInt=setInterval(function(){
+    elapsed=Math.floor((Date.now()-startAt)/1000);
+    var el=document.getElementById("timerChip");
+    if(el) el.textContent="⏱ "+fmtTime(elapsed);
+  },500);
+}
+function progressHTML(){
+  var s='<div class="progress" aria-label="进度 第'+(stepIdx+1)+'格，共'+DISH.steps.length+'格">';
+  for(var i=0;i<DISH.steps.length;i++){
+    s+='<span class="seg'+(i<stepIdx?" done":(i===stepIdx?" now":""))+'"></span>';
+  }
+  return s+'<span class="timer-chip" id="timerChip">⏱ '+fmtTime(elapsed)+'</span></div>';
+}
+
+function renderStep(){
+  locked=false;
+  var step=DISH.steps[stepIdx];
+  var okOpt=null, wrongs=[];
+  step.options.forEach(function(o){ if(o.ok) okOpt=o; else wrongs.push(o); });
+  shuffle(wrongs);
+  var opts=[], wi=0;
+  for(var i=0;i<3;i++) opts.push(i===correctPos[stepIdx]?okOpt:wrongs[wi++]);
+  var letters=["A","B","C"], optsHtml="";
+  opts.forEach(function(o,i){
+    optsHtml+='<button class="opt" type="button" data-i="'+i+'">'
+      +'<span class="opt-icon">'+propSVG(o.icon)+'</span>'
+      +'<span class="opt-text">'+o.t+'</span>'
+      +'<span class="opt-letter">'+letters[i]+'</span></button>';
+  });
+  stage.innerHTML=progressHTML()
+    +'<div class="panel" id="panel"><div id="sceneWrap">'+sceneWithProps(step,step.mood)+'</div>'
+    +'<div class="caption">'+step.caption+'</div>'
+    +'<div class="bubble" id="bubble">'+step.chef+'</div>'
+    +'<div class="stamp" id="stamp" aria-hidden="true">对！</div></div>'
+    +'<h2 class="question">'+step.q+'</h2>'
+    +'<div class="options" id="options">'+optsHtml+'</div>'
+    +'<div class="tipbar" id="tipbar" role="status"></div>';
+  var btns=stage.querySelectorAll(".opt");
+  btns.forEach(function(btn,i){
+    btn.addEventListener("click",function(){ choose(opts[i],btn); });
+  });
+  window.scrollTo({top:0});
+}
+function choose(opt,btn){
+  if(locked) return;
+  locked=true;
+  var step=DISH.steps[stepIdx];
+  if(opt.ok){
+    btn.classList.add("correct");
+    stage.querySelectorAll(".opt").forEach(function(b){ b.disabled=true; });
+    document.getElementById("stamp").classList.add("show");
+    var bubble=document.getElementById("bubble");
+    bubble.textContent=opt.praise; bubble.classList.add("pop");
+    var tip=document.getElementById("tipbar");
+    tip.innerHTML='<b>窍门</b>'+opt.tip;
+    tip.classList.add("show");
+    beep(880,.14,"triangle",.1); noiseBurst(.25,.05,4200);
+    setTimeout(function(){
+      stepIdx++;
+      if(stepIdx>=DISH.steps.length) renderFinal();
+      else renderStep();
+    },1250);
+  }else{
+    btn.classList.add("wrong");
+    beep(196,.32,"sawtooth",.07); noiseBurst(.4,.09,900);
+    setTimeout(function(){ renderFail(step,opt); },650);
+  }
+}
+function renderFail(step,opt){
+  fails++;
+  var burnt={heat:3,oil:8,eggLoc:"pan",tomatoLoc:"pan",eggDone:120,tomCook:100,burn:88,scallion:0};
+  stage.innerHTML=progressHTML()
+    +'<div class="panel shake" id="panel"><div id="sceneWrap">'+sceneWithProps(step,"shock",burnt)+'</div>'
+    +'<div class="caption bad">'+step.caption+'</div>'
+    +'<div class="bubble">翻车了。</div>'
+    +'<div class="stamp bad show" aria-hidden="true">翻车！</div></div>'
+    +'<div class="fail-card"><p class="fail-reason">'+opt.reason+'</p>'
+    +'<button class="big-btn" id="retryBtn" type="button">回到开头重选</button></div>';
+  document.getElementById("retryBtn").addEventListener("click",function(){ startRun(true); });
+  window.scrollTo({top:0});
+}
+function startRun(keepFails){
+  if(!keepFails) fails=0;
+  stepIdx=0;
+  assignPositions();
+  startTimer();
+  renderStep();
+}
+function resetGame(){ startRun(false); }
+
+function renderFinal(){
+  clearInterval(timerInt);
+  elapsed=Math.floor((Date.now()-startAt)/1000);
+  var score=Math.max(60,100-fails*8);
+  var grade=fails===0?"一遍过，师傅点头了":(fails===1?"大排档水平":"屡败屡战，总算出锅");
+  var mood=fails===0?"happy":"proud";
+  var speech=fails===0?"……可以。出师一半。":"记住窍门，下次一遍过。";
+  var S={heat:0,oil:8,eggLoc:"plate",tomatoLoc:"plate",eggDone:85,tomCook:95,burn:0,scallion:1};
+  stage.innerHTML='<div class="panel final" id="panel"><div id="sceneWrap">'+finalSceneSVG(S,mood,score)+'</div>'
+  +'<div class="caption">通关 · 出锅</div>'
   +'<div class="bubble">'+speech+'</div></div>'
-  +'<div class="grade-card '+cardCls+'">'
+  +'<div class="grade-card">'
   +'<div class="g-score">'+score+'<small> 分</small></div>'
   +'<div class="g-name">'+grade+'</div>'
-  +'<div class="g-sub">柴师傅亲评 · 不服再来一锅</div></div>'
-  +'<section class="judge"><h3>师傅点评</h3><ul>'+rowsHtml+'</ul></section>'
+  +'<div class="g-sub">用时 '+fmtTime(elapsed)+' · 翻车 '+fails+' 次</div></div>'
   +'<div class="btn-row" style="grid-template-columns:1fr auto">'
-  +'<button class="big-btn" id="againBtn2" type="button">再来一锅</button>'
+  +'<button class="big-btn" id="againBtn2" type="button">再来一局</button>'
   +'<button class="big-btn ghost" id="copyBtn" type="button">复制菜谱</button></div>'
-  +'<section class="recipe"><h3>番茄炒蛋 · 菜谱</h3><p class="r-sub">2 人份 · 照着做，不翻车</p>'
+  +'<section class="recipe"><h3>番茄炒蛋 · 完整菜谱</h3><p class="r-sub">2 人份 · 照着做，不翻车</p>'
   +'<div class="r-ings">'
   +'<div><span>番茄</span><b>2 个 · 350 克</b></div><div><span>鸡蛋</span><b>3 个</b></div>'
   +'<div><span>盐</span><b>约 3 克</b></div><div><span>糖</span><b>1 小勺 · 5 克</b></div>'
@@ -1490,18 +1162,14 @@ function serve(){
   +'<li>番茄切<b>滚刀块</b>；蛋加一撮盐、1 汤匙水，打散<b>起泡</b>。</li>'
   +'<li>热锅下油，大火下蛋液往中间推，约 30 秒<b>七成熟盛出</b>。</li>'
   +'<li>下番茄，先<b>盐</b>逼汁，再<b>糖</b>平酸，炒 1–2 分钟<b>出沙</b>。</li>'
-  +'<li>蛋回锅大火快炒 20–30 秒<b>裹汁</b>，撒葱花立刻出锅。</li></ol></section>'
+  +'<li>蛋回锅大火快炒 20–30 秒<b>裹汁</b>，撒葱花立刻出锅。</li></ol>'
+  +'<p class="r-mantra">口诀：蛋先炒、七成熟；盐先下、糖平衡；回锅快炒，裹汁出锅。</p></section>'
   +'<section class="tools"><h4>师傅同款工具</h4><div class="tool-row">'
   +'<button class="tool-btn" type="button" data-tool="多功能切菜器">'+toolSVG("knife")+'多功能切菜器<span>橱窗同款</span></button>'
   +'<button class="tool-btn" type="button" data-tool="硅胶锅铲">'+toolSVG("spatula")+'硅胶锅铲<span>橱窗同款</span></button>'
   +'<button class="tool-btn" type="button" data-tool="旋转调料架">'+toolSVG("salt")+'旋转调料架<span>橱窗同款</span></button>'
   +'</div></section>'
   +'<p class="foot-note">柴师傅的厨房 · 第 1 话 番茄炒蛋<br>下一话做什么，师傅说了算。</p>';
-  document.getElementById("stepsToggle").addEventListener("click",function(){
-    var box=document.getElementById("stepsBox");
-    box.classList.toggle("closed");
-    this.textContent=box.classList.contains("closed")?"展开做法":"收起";
-  });
   document.getElementById("againBtn2").addEventListener("click",resetGame);
   document.getElementById("copyBtn").addEventListener("click",function(){
     var done=function(){toast("菜谱已复制");};
@@ -1515,17 +1183,14 @@ function serve(){
       ta.remove();
     }
   });
-  var toolBtns=stage.querySelectorAll(".tool-btn");
-  for(var t=0;t<toolBtns.length;t++){
-    toolBtns[t].addEventListener("click",function(){
-      toast(this.getAttribute("data-tool")+" · 橱窗位预留");
-    });
-  }
-  if(score>=65){beep(784,.16,"triangle",.1); setTimeout(function(){beep(1046,.22,"triangle",.1);},150);}
-  else beep(220,.3,"sawtooth",.06);
-  window.scrollTo({top:0,behavior:"smooth"});
+  stage.querySelectorAll(".tool-btn").forEach(function(b){
+    b.addEventListener("click",function(){ toast(b.getAttribute("data-tool")+" · 橱窗位预留"); });
+  });
+  beep(784,.16,"triangle",.1);
+  setTimeout(function(){beep(1046,.22,"triangle",.1);},150);
+  window.scrollTo({top:0});
 }
-renderPlay();
+startRun(false);
 </script>
 </body>
 </html>
